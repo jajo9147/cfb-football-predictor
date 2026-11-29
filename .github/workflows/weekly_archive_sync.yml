@@ -18,6 +18,10 @@ on:
     - cron: '30 19 * * 1'
     # Monday 20:30 UTC (3:30 PM EST) - Monday AP Poll verification retry
     - cron: '30 20 * * 1'
+    # Wednesday 02:00 UTC (Tuesday 9:00 PM EST) - Official CFP Selection Committee Rankings release
+    - cron: '0 2 * * 3'
+    # Wednesday 03:00 UTC (Tuesday 10:00 PM EST) - CFP Rankings & bracket verification retry
+    - cron: '0 3 * * 3'
   workflow_dispatch:
 
 permissions:
@@ -47,9 +51,12 @@ jobs:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY || 'GNtgI3UY9ShOqcE0DTRDjaYycdGzBJDrqHjbgWT9lsw87ePi/iA4bjuNwak4WaC6' }}
         run: |
           python3 scripts/retrain_weekly_model.py
+          python3 scripts/sync_postseason_cfp.py
           # Synchronize updated datasets to mobile web packages
           cp data/teams.js data/teams_v3.js ios/CFBProphet/www/data/ || true
           cp data/teams.js data/teams_v3.js android/app/src/main/assets/www/data/ || true
+          cp data/postseason_cfp.js ios/CFBProphet/www/data/ || true
+          cp data/postseason_cfp.js android/app/src/main/assets/www/data/ || true
           cp app.js styles.css index.html ios/CFBProphet/www/ || true
           cp app.js styles.css index.html android/app/src/main/assets/www/ || true
 

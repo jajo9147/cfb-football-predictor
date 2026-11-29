@@ -42,6 +42,11 @@ try:
 except ImportError:
     weather_client = None
 
+try:
+    import sync_postseason_cfp
+except ImportError:
+    sync_postseason_cfp = None
+
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard"
 ESPN_RANKINGS_URL = "https://site.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
 
@@ -449,17 +454,55 @@ WEEK13_OFFICIAL_POLL = {
     'texasam': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
     'colorado': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999}
 }
-CURRENT_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK12_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK11_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK10_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK9_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK8_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK7_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK6_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK5_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK4_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
-WEEK3_OFFICIAL_POLL = WEEK13_OFFICIAL_POLL
+# Authoritative Week 14 Official Poll (November 29, 2026 Live Release)
+WEEK14_OFFICIAL_POLL = {
+    'georgia': {'apRank': '#1 AP', 'apPoints': '1,738 PTS (58 1st)', 'rankNum': 1},
+    'utah': {'apRank': '#2 AP', 'apPoints': '1,686 PTS (12 1st)', 'rankNum': 2},
+    'notredame': {'apRank': '#3 AP', 'apPoints': '1,612 PTS', 'rankNum': 3},
+    'miami': {'apRank': '#4 AP', 'apPoints': '1,527 PTS', 'rankNum': 4},
+    'texas': {'apRank': '#5 AP', 'apPoints': '1,462 PTS', 'rankNum': 5},
+    'tennessee': {'apRank': '#6 AP', 'apPoints': '1,367 PTS', 'rankNum': 6},
+    'wakeforest': {'apRank': '#7 AP', 'apPoints': '1,348 PTS', 'rankNum': 7},
+    'texastech': {'apRank': '#8 AP', 'apPoints': '1,278 PTS', 'rankNum': 8},
+    'byu': {'apRank': '#9 AP', 'apPoints': '1,172 PTS', 'rankNum': 9},
+    'indiana': {'apRank': '#10 AP', 'apPoints': '1,124 PTS', 'rankNum': 10},
+    'iowa': {'apRank': '#11 AP', 'apPoints': '1,069 PTS', 'rankNum': 11},
+    'usc': {'apRank': '#12 AP', 'apPoints': '942 PTS', 'rankNum': 12},
+    'alabama': {'apRank': '#13 AP', 'apPoints': '899 PTS', 'rankNum': 13},
+    'arizona': {'apRank': '#14 AP', 'apPoints': '788 PTS', 'rankNum': 14},
+    'ucla': {'apRank': '#15 AP', 'apPoints': '771 PTS', 'rankNum': 15},
+    'houston': {'apRank': '#16 AP', 'apPoints': '649 PTS', 'rankNum': 16},
+    'oklahoma': {'apRank': '#17 AP', 'apPoints': '554 PTS', 'rankNum': 17},
+    'washington': {'apRank': '#19 AP', 'apPoints': '313 PTS', 'rankNum': 19},
+    'ohiostate': {'apRank': '#20 AP', 'apPoints': '303 PTS', 'rankNum': 20},
+    'oregon': {'apRank': '#21 AP', 'apPoints': '299 PTS', 'rankNum': 21},
+    'boisestate': {'apRank': '#23 AP', 'apPoints': '276 PTS', 'rankNum': 23},
+    'olemiss': {'apRank': '#24 AP', 'apPoints': '252 PTS', 'rankNum': 24},
+    'kentucky': {'apRank': 'RV', 'apPoints': '118 PTS', 'rankNum': 99},
+    'louisville': {'apRank': 'RV', 'apPoints': '8 PTS', 'rankNum': 99},
+    'missouri': {'apRank': 'RV', 'apPoints': '2 PTS', 'rankNum': 99},
+    'lsu': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'smu': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'michigan': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'floridastate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'arizonastate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'clemson': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'pennstate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'texasam': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'colorado': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999}
+}
+CURRENT_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK13_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK12_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK11_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK10_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK9_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK8_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK7_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK6_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK5_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK4_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+WEEK3_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
 
 # Stadium Home Field Advantage mapping (points - calibrated to modern college football analytics)
 STADIUM_HFA = {
@@ -1514,12 +1557,15 @@ def main():
             if loc and name: external_ap_ranks[f"{loc} {name}"] = f"#{rn} AP"
     else:
         external_ap_ranks = {
-            'florida': '#20 AP',
-            'florida gators': '#20 AP',
-            'fla': '#20 AP',
-            'liberty': '#21 AP',
-            'liberty flames': '#21 AP',
-            'lib': '#21 AP',
+            'florida': '#18 AP',
+            'florida gators': '#18 AP',
+            'fla': '#18 AP',
+            'liberty': '#22 AP',
+            'liberty flames': '#22 AP',
+            'lib': '#22 AP',
+            'auburn': '#25 AP',
+            'auburn tigers': '#25 AP',
+            'aub': '#25 AP',
         }
 
     for tid, t in db.items():
@@ -2403,6 +2449,12 @@ def main():
             with open(CALIBRATION_FILE, 'w', encoding='utf-8') as f:
                 json.dump(calib, f, indent=2)
             print(f"💾 Updated Retraining Ledger: {CALIBRATION_FILE}")
+
+        if sync_postseason_cfp:
+            try:
+                sync_postseason_cfp.sync_postseason_cfp(db=db, sp_map=sp_map_2026)
+            except Exception as e:
+                print(f"Notice: sync_postseason_cfp warning: {e}")
     else:
         print("\n🔍 DRY-RUN MODE: No files modified.")
 

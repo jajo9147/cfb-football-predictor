@@ -330,6 +330,28 @@ def run_inspections():
         except Exception as e:
             errors.append(f"{label} bundle load error: {e}")
 
+    cfp_paths = [
+        ("Web CFP", os.path.join(ROOT_DIR, 'data', 'postseason_cfp.js')),
+        ("iOS CFP", os.path.join(ROOT_DIR, 'ios', 'CFBProphet', 'www', 'data', 'postseason_cfp.js')),
+        ("Android CFP", os.path.join(ROOT_DIR, 'android', 'app', 'src', 'main', 'assets', 'www', 'data', 'postseason_cfp.js')),
+    ]
+    for label, path in cfp_paths:
+        if not os.path.exists(path):
+            warnings.append(f"CFP postseason file not found: {path}")
+            continue
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                txt = f.read()
+            cm = re.search(r'(?:var|const)\s+CFP_POSTSEASON_DATA\s*=\s*(\{[\s\S]*?\});\s*(?:if\s*\(typeof module|\Z)', txt)
+            if not cm:
+                errors.append(f"{label} bundle parse error in {path}")
+            else:
+                cfp_obj = json.loads(cm.group(1))
+                p4_cnt = len((cfp_obj.get('conferenceChampionships') or {}).get('p4') or {})
+                print(f"  ✓ Verified {label} ({path}) valid ({p4_cnt} P4 CCGs, bracketReleased={bool((cfp_obj.get('officialCfpBracket') or {}).get('isReleased'))}).")
+        except Exception as e:
+            errors.append(f"{label} bundle load error: {e}")
+
     # Results Summary
     print("\n" + "=" * 75)
     if warnings:

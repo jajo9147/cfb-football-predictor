@@ -4093,7 +4093,8 @@ function getTeamMomentumScore(teamId) {
 
   // CCG Winner / Loser momentum
   if (state.postseasonGames) {
-    for (const gId of ['ccg-sec', 'ccg-b1g', 'ccg-big12', 'ccg-acc', 'ccg-mwc']) {
+    for (const gId of Object.keys(state.postseasonGames)) {
+      if (!gId.startsWith('ccg-')) continue;
       const g = state.postseasonGames[gId];
       if (g && (g.teamA?.id === teamId || g.teamB?.id === teamId)) {
         if (state.ccgPicks && state.ccgPicks[gId]) {
@@ -4133,11 +4134,30 @@ function simulatePostseasonMatchup(teamA, teamB, options = {}) {
     };
   }
 
+  // 0b. Lock Official Final Result if real postseason/CCG game is completed
+  const offGame = options.officialGame;
+  if (offGame && offGame.isFinal && typeof offGame.actualScoreA === 'number' && typeof offGame.actualScoreB === 'number') {
+    const isAWinner = offGame.actualScoreA > offGame.actualScoreB;
+    return {
+      gameId: options.gameId,
+      teamA,
+      teamB,
+      winner: isAWinner ? teamA : teamB,
+      loser: isAWinner ? teamB : teamA,
+      scoreA: offGame.actualScoreA,
+      scoreB: offGame.actualScoreB,
+      isAWinner,
+      winProbA: isAWinner ? 99 : 1,
+      winProbB: isAWinner ? 1 : 99,
+      isFinal: true
+    };
+  }
+
   const dbA = TEAMS_DATABASE[teamA.id] || teamA;
   const dbB = TEAMS_DATABASE[teamB.id] || teamB;
 
-  let spA = dbA.baseSpRating || 22.0;
-  let spB = dbB.baseSpRating || 22.0;
+  let spA = typeof dbA.baseSpRating === 'number' ? dbA.baseSpRating : 10.0;
+  let spB = typeof dbB.baseSpRating === 'number' ? dbB.baseSpRating : 10.0;
 
   // Apply Dynamic Season Momentum & Form (Upsets/Losses reduce postseason strength)
   if (teamA.id && TEAMS_DATABASE[teamA.id]) {
@@ -4149,19 +4169,18 @@ function simulatePostseasonMatchup(teamA, teamB, options = {}) {
     spB += momB.spDelta;
   }
 
-  // Apply Team A base sliders
+  // Apply Team A & B base sliders + Single-Game Custom Tuning
+  let customDeltaA = 0;
+  let customDeltaB = 0;
   if (teamA.id && TEAMS_DATABASE[teamA.id]) {
     const sA = getTeamSliders(teamA.id);
-    spA += ((sA.qbRating || 0) * 0.16 + (sA.defenseHavoc || 0) * 0.16 + (sA.groundAttack || 0) * 0.12 + (sA.turnoverLuck || 0) * 0.10);
+    customDeltaA += ((sA.qbRating || 0) * 0.16 + (sA.defenseHavoc || 0) * 0.16 + (sA.groundAttack || 0) * 0.12 + (sA.turnoverLuck || 0) * 0.10);
   }
-
-  // Apply Team B base sliders
   if (teamB.id && TEAMS_DATABASE[teamB.id]) {
     const sB = getTeamSliders(teamB.id);
-    spB += ((sB.qbRating || 0) * 0.16 + (sB.defenseHavoc || 0) * 0.16 + (sB.groundAttack || 0) * 0.12 + (sB.turnoverLuck || 0) * 0.10);
+    customDeltaB += ((sB.qbRating || 0) * 0.16 + (sB.defenseHavoc || 0) * 0.16 + (sB.groundAttack || 0) * 0.12 + (sB.turnoverLuck || 0) * 0.10);
   }
 
-  // Apply Single-Game Matchup Custom AI Tuning & Weather/Injury if present
   let weatherScorePenalty = 0;
   if (options.gameId && state.gameSliders[options.gameId]) {
     const gSliders = state.gameSliders[options.gameId];
@@ -4181,20 +4200,33 @@ function simulatePostseasonMatchup(teamA, teamB, options = {}) {
     const sliderBonus = (gQb * 0.18 + gDef * 0.18 + gGnd * 0.14 + gTo * 0.12 + gCrowd * 0.08) + injuryPenalty;
     const targetId = gSliders.targetTeamId || state.currentTeamId;
     if (isTeamMatch(teamA, targetId) && !isTeamMatch(teamB, targetId)) {
-      spA += sliderBonus;
+      customDeltaA += sliderBonus;
     } else if (isTeamMatch(teamB, targetId) && !isTeamMatch(teamA, targetId)) {
-      spB += sliderBonus;
+      customDeltaB += sliderBonus;
     } else {
-      spA += sliderBonus;
+      customDeltaA += sliderBonus;
     }
   }
+
+  spA += customDeltaA;
+  spB += customDeltaB;
 
   // Home field advantage (e.g. First Round on-campus)
   if (options.isHomeA) spA += 2.8;
 
-  const diff = spA - spB;
-  let scoreA = Math.max(3, Math.round(28 + diff * 0.65 + weatherScorePenalty));
-  let scoreB = Math.max(0, Math.round(28 - diff * 0.65 + weatherScorePenalty));
+  const modelDiff = spA - spB;
+  const hasLiveSpread = typeof options.vegasSpread === 'number' && !isNaN(options.vegasSpread);
+  const vegasMargin = hasLiveSpread ? -options.vegasSpread : null;
+  // Blend live DraftKings spread (60%) with calibrated SP+ model (40%), preserving full slider sensitivity
+  const diff = hasLiveSpread
+    ? (0.40 * modelDiff + 0.60 * (vegasMargin + (customDeltaA - customDeltaB)))
+    : modelDiff;
+
+  const targetTotal = (typeof options.overUnder === 'number' && options.overUnder >= 30) ? options.overUnder : 54.0;
+  const halfTot = (targetTotal / 2.0) + weatherScorePenalty;
+  const marginScale = hasLiveSpread ? 0.50 : 0.65;
+  let scoreA = Math.max(3, Math.round(halfTot + diff * marginScale));
+  let scoreB = Math.max(0, Math.round(halfTot - diff * marginScale));
 
   if (scoreA === scoreB) {
     if (diff >= 0) scoreA += 3;
@@ -4224,79 +4256,174 @@ function simulatePostseasonMatchup(teamA, teamB, options = {}) {
     scoreB: !isAWinner && scoreB <= scoreA ? scoreA + 3 : scoreB,
     isAWinner,
     winProbA: probA,
-    winProbB: 100 - probA
+    winProbB: 100 - probA,
+    isFinal: false
   };
 }
 
-// 1. Simulate Conference Championships
+function resolvePostseasonTeam(rawTeam, evaluatedTeams) {
+  if (!rawTeam) return null;
+  const evalMatch = (evaluatedTeams || []).find(t => isTeamMatch(t, rawTeam.id));
+  const candMap = (typeof CFP_POSTSEASON_DATA !== 'undefined' && CFP_POSTSEASON_DATA.cfpCandidates) || {};
+  const cand = candMap[rawTeam.id] || {};
+  const dbTeam = rawTeam.id ? TEAMS_DATABASE[rawTeam.id] : null;
+  const merged = { ...(dbTeam || {}), ...cand, ...rawTeam, ...(evalMatch || {}) };
+  merged.id = rawTeam.id || merged.id;
+  merged.name = rawTeam.name || merged.name;
+  merged.shortName = rawTeam.shortName || merged.shortName;
+  merged.abbr = rawTeam.abbr || merged.abbr;
+  merged.logoUrl = merged.logoUrl || rawTeam.logoUrl || (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS[merged.abbr] : '') || '';
+  if (rawTeam.cfpRank !== undefined && rawTeam.cfpRank !== null) merged.cfpRank = rawTeam.cfpRank;
+  else if (cand.cfpRank !== undefined && cand.cfpRank !== null) merged.cfpRank = cand.cfpRank;
+  if (rawTeam.apRank && rawTeam.apRank !== 'NR') merged.apRank = rawTeam.apRank;
+  else if (cand.apRank && cand.apRank !== 'NR') merged.apRank = cand.apRank;
+  if (typeof cand.baseSpRating === 'number' && !dbTeam) merged.baseSpRating = cand.baseSpRating;
+  if (evalMatch) {
+    merged.wins = evalMatch.wins;
+    merged.losses = evalMatch.losses;
+  } else if (typeof rawTeam.wins === 'number' && typeof rawTeam.losses === 'number') {
+    merged.wins = rawTeam.wins;
+    merged.losses = rawTeam.losses;
+  }
+  return merged;
+}
+
+// 1. Simulate Conference Championships (Grounded in Official ESPN Matchups & Market Lines)
 function simulateConferenceChampionships(evaluatedTeams) {
+  const ccgFeed = (typeof CFP_POSTSEASON_DATA !== 'undefined' && CFP_POSTSEASON_DATA.conferenceChampionships) || null;
+  const allOfficialCcg = (ccgFeed && ccgFeed.allGames) || {};
+
+  function buildCcgEntry(ccgId, fallbackTitle, fallbackTeam1, fallbackTeam2, fallbackStadium, fallbackLocation, fallbackHomeA = false) {
+    const off = allOfficialCcg[ccgId];
+    const team1 = off && off.teamA ? resolvePostseasonTeam(off.teamA, evaluatedTeams) : fallbackTeam1;
+    const team2 = off && off.teamB ? resolvePostseasonTeam(off.teamB, evaluatedTeams) : fallbackTeam2;
+    const stadium = (off && off.stadium) || fallbackStadium;
+    const location = (off && off.location) || fallbackLocation;
+    const venue = (off && off.venue) || `${stadium} (${location})`;
+    const title = (off && off.title) || fallbackTitle;
+    const sim = simulatePostseasonMatchup(team1, team2, {
+      gameId: ccgId,
+      isHomeA: fallbackHomeA,
+      vegasSpread: off ? off.vegasSpread : null,
+      overUnder: off ? off.overUnder : null,
+      officialGame: off || null
+    });
+    return {
+      id: ccgId,
+      title,
+      conference: (off && off.conference) || team1?.conference || team1?.conf || '',
+      team1,
+      team2,
+      sim,
+      stadium,
+      location,
+      venue,
+      date: off?.date || '',
+      kickoffTime: off?.kickoffTime || '',
+      tv: off?.tv || '',
+      vegasSpread: off?.vegasSpread,
+      overUnder: off?.overUnder,
+      oddsProvider: off?.oddsProvider || 'CFB Prophet Projected',
+      isFinal: !!(sim.isFinal || off?.isFinal)
+    };
+  }
+
   const secTeams = evaluatedTeams.filter(t => t.conf === 'SEC');
   const b1gTeams = evaluatedTeams.filter(t => t.conf === 'Big Ten');
   const big12Teams = evaluatedTeams.filter(t => t.conf === 'Big 12');
   const accTeams = evaluatedTeams.filter(t => t.conf === 'ACC');
-  const mwcTeams = evaluatedTeams.filter(t => t.conf === 'Mountain West');
+  const mwcTeams = evaluatedTeams.filter(t => t.conf === 'Mountain West' || t.conf === 'Pac-12');
 
-  // SEC Championship (Atlanta, GA)
-  const secTeam1 = secTeams[0] || { id: 'georgia', name: 'Georgia Bulldogs', shortName: 'Georgia', abbr: 'UGA', apRank: '#3 AP', wins: 11, losses: 1, conf: 'SEC' };
-  const secTeam2 = secTeams[1] || { id: 'texas', name: 'Texas Longhorns', shortName: 'Texas', abbr: 'TEX', apRank: '#5 AP', wins: 11, losses: 1, conf: 'SEC' };
-  const secSim = simulatePostseasonMatchup(secTeam1, secTeam2, { gameId: 'ccg-sec' });
+  const sec = buildCcgEntry(
+    'ccg-sec', 'SEC CHAMPIONSHIP',
+    secTeams[0] || { id: 'georgia', name: 'Georgia Bulldogs', shortName: 'Georgia', abbr: 'UGA', apRank: '#1 AP', wins: 11, losses: 1, conf: 'SEC' },
+    secTeams[1] || { id: 'texas', name: 'Texas Longhorns', shortName: 'Texas', abbr: 'TEX', apRank: '#5 AP', wins: 10, losses: 2, conf: 'SEC' },
+    'Mercedes-Benz Stadium', 'Atlanta, GA'
+  );
 
-  // Big Ten Championship (Indianapolis, IN)
-  const b1gTeam1 = b1gTeams[0] || { id: 'ohiostate', name: 'Ohio State Buckeyes', shortName: 'Ohio State', abbr: 'OSU', apRank: '#1 AP', wins: 12, losses: 0, conf: 'Big Ten' };
-  const b1gTeam2 = b1gTeams[1] || { id: 'oregon', name: 'Oregon Ducks', shortName: 'Oregon', abbr: 'ORE', apRank: '#2 AP', wins: 11, losses: 1, conf: 'Big Ten' };
-  const b1gSim = simulatePostseasonMatchup(b1gTeam1, b1gTeam2, { gameId: 'ccg-b1g' });
+  const b1g = buildCcgEntry(
+    'ccg-b1g', 'BIG TEN CHAMPIONSHIP',
+    b1gTeams[0] || { id: 'indiana', name: 'Indiana Hoosiers', shortName: 'Indiana', abbr: 'IU', apRank: '#10 AP', wins: 10, losses: 2, conf: 'Big Ten' },
+    b1gTeams[1] || { id: 'ucla', name: 'UCLA Bruins', shortName: 'UCLA', abbr: 'UCLA', apRank: '#15 AP', wins: 10, losses: 2, conf: 'Big Ten' },
+    'Lucas Oil Stadium', 'Indianapolis, IN'
+  );
 
-  // Big 12 Championship (Arlington, TX - AT&T Stadium)
-  const big12Team1 = big12Teams[0] || TEAMS_DATABASE['texastech'] || { id: 'texastech', name: 'Texas Tech Red Raiders', shortName: 'Texas Tech', abbr: 'TTU', logoUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png', apRank: '#12 AP', wins: 11, losses: 1, conf: 'Big 12', baseSpRating: 24.2, stadium: 'Jones AT&T Stadium', stadiumCity: 'Lubbock, TX' };
-  const big12Team2 = big12Teams[1] || TEAMS_DATABASE['byu'] || { id: 'byu', name: 'BYU Cougars', shortName: 'BYU', abbr: 'BYU', logoUrl: (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS['BYU'] : '') || 'https://a.espncdn.com/i/teamlogos/ncaa/500/252.png', apRank: '#14 AP', wins: 10, losses: 2, conf: 'Big 12', baseSpRating: 21.8, stadium: 'LaVell Edwards Stadium', stadiumCity: 'Provo, UT' };
-  const big12Sim = simulatePostseasonMatchup(big12Team1, big12Team2, { gameId: 'ccg-big12' });
+  const big12 = buildCcgEntry(
+    'ccg-big12', 'BIG 12 CHAMPIONSHIP',
+    big12Teams[0] || TEAMS_DATABASE['utah'],
+    big12Teams[1] || TEAMS_DATABASE['texastech'],
+    'AT&T Stadium', 'Arlington, TX'
+  );
 
-  // ACC Championship (Charlotte, NC)
-  const accTeam1 = accTeams[0] || { id: 'miami', name: 'Miami Hurricanes', shortName: 'Miami', abbr: 'MIA', apRank: '#7 AP', wins: 11, losses: 1, conf: 'ACC' };
-  const accTeam2 = accTeams[1] || { id: 'clemson', name: 'Clemson Tigers', shortName: 'Clemson', abbr: 'CLEM', apRank: '#17 AP', wins: 10, losses: 2, conf: 'ACC' };
-  const accSim = simulatePostseasonMatchup(accTeam1, accTeam2, { gameId: 'ccg-acc' });
+  const acc = buildCcgEntry(
+    'ccg-acc', 'ACC CHAMPIONSHIP',
+    accTeams[0] || { id: 'miami', name: 'Miami Hurricanes', shortName: 'Miami', abbr: 'MIA', apRank: '#4 AP', wins: 11, losses: 1, conf: 'ACC' },
+    accTeams[1] || { id: 'wakeforest', name: 'Wake Forest Demon Deacons', shortName: 'Wake Forest', abbr: 'WAKE', apRank: '#7 AP', wins: 11, losses: 1, conf: 'ACC' },
+    'Bank of America Stadium', 'Charlotte, NC'
+  );
 
-  // Mountain West / G5 Championship (Boise, ID)
-  const mwcTeam1 = mwcTeams[0] || { id: 'boisestate', name: 'Boise State Broncos', shortName: 'Boise State', abbr: 'BSU', apRank: 'NR', wins: 10, losses: 2, conf: 'Mountain West' };
-  const mwcTeam2 = { id: 'unlv', name: 'UNLV Rebels', shortName: 'UNLV', abbr: 'UNLV', logoUrl: (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS['UNLV'] : '') || 'https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png', apRank: 'NR', wins: 9, losses: 3, conf: 'Mountain West', baseSpRating: -2.0 };
-  const mwcSim = simulatePostseasonMatchup(mwcTeam1, mwcTeam2, { gameId: 'ccg-mwc', isHomeA: true });
+  // Pac-12 / G5 Contender Championships (Boise State vs San Diego State, Liberty vs Jax State, plus remaining G5 CCGs for 5th auto-bid)
+  const pac12 = buildCcgEntry(
+    allOfficialCcg['ccg-pac12'] ? 'ccg-pac12' : 'ccg-mwc',
+    'PAC-12 CHAMPIONSHIP',
+    mwcTeams[0] || { id: 'boisestate', name: 'Boise State Broncos', shortName: 'Boise State', abbr: 'BSU', apRank: '#23 AP', wins: 10, losses: 2, conf: 'Pac-12' },
+    { id: 'sandiegost', name: 'San Diego State Aztecs', shortName: 'San Diego St', abbr: 'SDSU', logoUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/21.png', apRank: 'NR', wins: 6, losses: 6, conf: 'Pac-12', baseSpRating: 0.7 },
+    'Albertsons Stadium', 'Boise, ID', true
+  );
 
-  // Save game objects to state.postseasonGames for interactive modal
-  const registerCcgGame = (id, weekName, teamA, teamB, sim, stadium, location) => {
-    state.postseasonGames[id] = {
-      id,
-      week: weekName,
+  const extraG5Entries = [];
+  ['ccg-cusa', 'ccg-aac', 'ccg-mwc', 'ccg-sbc', 'ccg-mac'].forEach(gid => {
+    if (gid !== pac12.id && allOfficialCcg[gid]) {
+      extraG5Entries.push(buildCcgEntry(gid, allOfficialCcg[gid].title, null, null, allOfficialCcg[gid].stadium, allOfficialCcg[gid].location));
+    }
+  });
+
+  // Display P4 + top 2 ranked G5/Pac-12 title games (Pac-12 Boise St + C-USA Liberty if available) in a balanced 6-card grid
+  const featuredG5 = extraG5Entries.filter(g => g.id === 'ccg-cusa' || (g.team1?.apRank && g.team1.apRank.startsWith('#')) || (g.team2?.apRank && g.team2.apRank.startsWith('#'))).slice(0, 1);
+  if (featuredG5.length === 0 && extraG5Entries.length > 0) featuredG5.push(extraG5Entries[0]);
+
+  const displayGames = [sec, b1g, big12, acc, pac12, ...featuredG5];
+  const allGames = [sec, b1g, big12, acc, pac12, ...extraG5Entries];
+
+  // Register game objects in state.postseasonGames for interactive modal
+  allGames.forEach(entry => {
+    state.postseasonGames[entry.id] = {
+      id: entry.id,
+      week: entry.title,
       isPostseason: true,
-      teamA: teamA,
-      teamB: teamB,
-      opponent: teamB.name,
-      oppAbbr: teamB.abbr || teamB.shortName,
-      oppRank: teamB.apRank || 'TOP 25',
-      oppColor: (TEAMS_DATABASE[teamB.id] || {}).colors?.primary || '#333333',
-      oppLogoUrl: teamB.logoUrl || (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS[teamB.abbr] : '') || '',
+      isFinal: entry.isFinal,
+      teamA: entry.team1,
+      teamB: entry.team2,
+      opponent: entry.team2?.name || 'TBD',
+      oppAbbr: entry.team2?.abbr || entry.team2?.shortName || 'OPP',
+      oppRank: entry.team2?.apRank || 'NR',
+      oppColor: (TEAMS_DATABASE[entry.team2?.id] || entry.team2?.colors)?.primary || '#333333',
+      oppLogoUrl: entry.team2?.logoUrl || (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS[entry.team2?.abbr] : '') || '',
       isHome: false,
-      stadium,
-      location,
+      stadium: entry.stadium,
+      location: entry.location,
+      date: entry.date,
+      kickoffTime: entry.kickoffTime,
+      tv: entry.tv,
+      vegasSpread: entry.vegasSpread,
+      overUnder: entry.overUnder,
+      oddsProvider: entry.oddsProvider,
       isMarquee: true,
-      projScoreUt: sim.scoreA,
-      projScoreOpp: sim.scoreB,
-      baseWinProb: sim.winProbA,
+      projScoreUt: entry.sim.scoreA,
+      projScoreOpp: entry.sim.scoreB,
+      actualScoreUt: entry.isFinal ? entry.sim.scoreA : undefined,
+      actualScoreOpp: entry.isFinal ? entry.sim.scoreB : undefined,
+      baseWinProb: entry.sim.winProbA,
       scoutReport: {
-        xFactor: `Championship intensity and automatic 12-Team CFP First-Round Bye stakes at ${stadium}.`,
-        keyMatchup: `${teamA.shortName} offensive execution vs ${teamB.shortName} defensive front.`,
-        summary: `Epic Conference Championship battle between ${teamA.name} and ${teamB.name} at ${stadium}.`
+        xFactor: `Championship intensity and CFP auto-bid stakes at ${entry.stadium}.`,
+        keyMatchup: `${entry.team1?.shortName} offensive execution vs ${entry.team2?.shortName} defensive front.`,
+        summary: `Official ${entry.title} between ${entry.team1?.name} and ${entry.team2?.name} at ${entry.stadium}.`
       }
     };
-  };
-
-  registerCcgGame('ccg-sec', 'SEC CHAMPIONSHIP', secTeam1, secTeam2, secSim, 'Mercedes-Benz Stadium', 'Atlanta, GA');
-  registerCcgGame('ccg-b1g', 'BIG TEN CHAMPIONSHIP', b1gTeam1, b1gTeam2, b1gSim, 'Lucas Oil Stadium', 'Indianapolis, IN');
-  registerCcgGame('ccg-big12', 'BIG 12 CHAMPIONSHIP', big12Team1, big12Team2, big12Sim, 'AT&T Stadium', 'Arlington, TX');
-  registerCcgGame('ccg-acc', 'ACC CHAMPIONSHIP', accTeam1, accTeam2, accSim, 'Bank of America Stadium', 'Charlotte, NC');
-  registerCcgGame('ccg-mwc', 'MWC / G5 CHAMPIONSHIP', mwcTeam1, mwcTeam2, mwcSim, 'Albertsons Stadium', 'Boise, ID');
+  });
 
   // Update totalWins / totalLosses and CCG Champ / Runner-up status across evaluatedTeams
-  const ccgSims = [secSim, b1gSim, big12Sim, accSim, mwcSim];
+  const ccgSims = allGames.map(g => g.sim);
   evaluatedTeams.forEach(t => {
     t.totalWins = t.wins;
     t.totalLosses = t.losses;
@@ -4314,8 +4441,20 @@ function simulateConferenceChampionships(evaluatedTeams) {
     });
   });
 
-  const confChamps = [secSim.winner, b1gSim.winner, big12Sim.winner, accSim.winner, mwcSim.winner].filter(Boolean);
-  // Ensure champions have updated post-CCG records assigned
+  const p4Champs = [sec.sim.winner, b1g.sim.winner, big12.sim.winner, acc.sim.winner].filter(Boolean);
+  const g5Champs = [pac12, ...extraG5Entries].map(g => {
+    const w = g.sim.winner;
+    if (!w) return null;
+    return {
+      ...w,
+      totalWins: (w.wins || 0) + 1,
+      totalLosses: (w.losses || 0),
+      wins: (w.wins || 0) + 1,
+      isCcgChamp: true
+    };
+  }).filter(Boolean);
+
+  const confChamps = [...p4Champs, ...g5Champs];
   confChamps.forEach(c => {
     const match = evaluatedTeams.find(t => isTeamMatch(t, c.id));
     if (match) {
@@ -4328,11 +4467,16 @@ function simulateConferenceChampionships(evaluatedTeams) {
   });
 
   return {
-    sec: { team1: secTeam1, team2: secTeam2, sim: secSim, id: 'ccg-sec', venue: 'Mercedes-Benz Stadium (Atlanta, GA)' },
-    b1g: { team1: b1gTeam1, team2: b1gTeam2, sim: b1gSim, id: 'ccg-b1g', venue: 'Lucas Oil Stadium (Indianapolis, IN)' },
-    big12: { team1: big12Team1, team2: big12Team2, sim: big12Sim, id: 'ccg-big12', venue: 'AT&T Stadium (Arlington, TX)' },
-    acc: { team1: accTeam1, team2: accTeam2, sim: accSim, id: 'ccg-acc', venue: 'Bank of America Stadium (Charlotte, NC)' },
-    mwc: { team1: mwcTeam1, team2: mwcTeam2, sim: mwcSim, id: 'ccg-mwc', venue: 'Albertsons Stadium (Boise, ID)' },
+    sec,
+    b1g,
+    big12,
+    acc,
+    mwc: pac12,
+    pac12,
+    displayGames,
+    allGames,
+    p4Champs,
+    g5Champs,
     confChamps
   };
 }
@@ -4343,32 +4487,46 @@ function renderConferenceChampionships(ccgResults) {
   if (!container) return;
 
   container.innerHTML = '';
-  const games = [
-    { title: 'SEC CHAMPIONSHIP GAME', data: ccgResults.sec },
-    { title: 'BIG TEN CHAMPIONSHIP GAME', data: ccgResults.b1g },
-    { title: 'BIG 12 CHAMPIONSHIP GAME', data: ccgResults.big12 },
-    { title: 'ACC CHAMPIONSHIP GAME', data: ccgResults.acc },
-    { title: 'MOUNTAIN WEST / G5 TITLE', data: ccgResults.mwc }
-  ];
+  const games = (ccgResults.displayGames || [
+    { ...ccgResults.sec, title: 'SEC CHAMPIONSHIP GAME' },
+    { ...ccgResults.b1g, title: 'BIG TEN CHAMPIONSHIP GAME' },
+    { ...ccgResults.big12, title: 'BIG 12 CHAMPIONSHIP GAME' },
+    { ...ccgResults.acc, title: 'ACC CHAMPIONSHIP GAME' },
+    { ...ccgResults.mwc, title: 'PAC-12 / G5 TITLE' }
+  ]).map(d => ({ title: d.title || 'CONFERENCE CHAMPIONSHIP', data: d }));
 
   games.forEach(g => {
     const d = g.data;
     const isTeam1Winner = d.sim.isAWinner;
     const activeTeamId = state.currentTeamId;
-    const isActiveMatchup = (d.team1.id === activeTeamId || d.team2.id === activeTeamId);
+    const isActiveMatchup = (d.team1?.id === activeTeamId || d.team2?.id === activeTeamId);
+    const isFinalGame = !!(d.isFinal || d.sim?.isFinal);
 
     const isManual = !!(state.manualScores && state.manualScores[d.id]);
     const isCustom = !!(state.gameSliders && state.gameSliders[d.id]?.isCustom);
     const isUserPick = !!(state.ccgPicks && state.ccgPicks[d.id]);
 
     let customBadgeHtml = '';
-    if (isManual) {
+    if (isFinalGame && !isManual) {
+      customBadgeHtml = `<span class="locked-final-tag"><i class="fa-solid fa-lock"></i> FINAL</span>`;
+    } else if (isManual) {
       customBadgeHtml = `<span class="custom-tuned-badge manual-score-badge"><i class="fa-solid fa-pen-to-square"></i> CUSTOM SCORE</span>`;
     } else if (isUserPick) {
       customBadgeHtml = `<span class="custom-tuned-badge"><i class="fa-solid fa-check"></i> USER PICK</span>`;
     } else if (isCustom) {
       customBadgeHtml = `<span class="custom-tuned-badge"><i class="fa-solid fa-bullseye"></i> CUSTOM TUNED</span>`;
     }
+
+    const metaParts = [];
+    if (d.date) metaParts.push(d.date.replace(', 2026', ''));
+    if (d.kickoffTime && d.kickoffTime !== 'TBD') metaParts.push(d.kickoffTime);
+    if (d.tv && d.tv !== 'TBD') metaParts.push(d.tv);
+    if (typeof d.vegasSpread === 'number') {
+      const favTeam = d.vegasSpread <= 0 ? d.team1 : d.team2;
+      const lineNum = Math.abs(d.vegasSpread);
+      metaParts.push(`${favTeam?.abbr || ''} -${lineNum}`);
+    }
+    const metaSubtitle = metaParts.length > 0 ? metaParts.join(' • ') : d.venue;
 
     const card = document.createElement('div');
     card.className = `ccg-card ${isActiveMatchup ? 'active-team-card' : ''}`;
@@ -4377,30 +4535,36 @@ function renderConferenceChampionships(ccgResults) {
       window.openSimModalByGameId(d.id);
     };
 
+    const rankLabel = (tm) => {
+      if (tm?.cfpRank) return `#${tm.cfpRank} CFP`;
+      return tm?.apRank || 'NR';
+    };
+
     card.innerHTML = `
       <div class="ccg-card-header">
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <span class="ccg-conf-title"><i class="fa-solid fa-trophy" style="color: #FFD700; margin-right: 5px;"></i> ${g.title}</span>
           ${customBadgeHtml}
         </div>
-        <span class="ccg-venue-text">${d.venue}</span>
+        <span class="ccg-venue-text" title="${d.venue}">${metaSubtitle}</span>
       </div>
 
       <div class="ccg-matchup-row">
         <div class="ccg-team-block">
-          <img src="${d.team1.logoUrl}" alt="${d.team1.name}" class="ccg-team-logo">
-          <span class="ccg-team-name" style="${isTeam1Winner ? 'color: var(--color-success); font-weight: 800;' : ''}">${d.team1.shortName}</span>
-          <span class="ccg-team-rec">${d.team1.apRank || ''} (${d.team1.wins}-${d.team1.losses})</span>
+          <img src="${d.team1?.logoUrl || ''}" alt="${d.team1?.name || ''}" class="ccg-team-logo">
+          <span class="ccg-team-name" style="${isTeam1Winner ? 'color: var(--color-success); font-weight: 800;' : ''}">${d.team1?.shortName || 'TBD'}</span>
+          <span class="ccg-team-rec">${rankLabel(d.team1)} (${d.team1?.wins ?? 0}-${d.team1?.losses ?? 0})</span>
         </div>
 
         <div class="ccg-vs-pill" onclick="event.stopPropagation();">
-          <div class="ccg-score-box editable-score-box" title="Type to project custom CCG score">
+          <div class="ccg-score-box editable-score-box" title="${isFinalGame ? 'Official final score' : 'Type to project custom CCG score'}">
+            ${!isFinalGame ? `
             <input type="number" min="0" max="99" 
                    class="score-input ${isTeam1Winner ? 'win-score' : ''}" 
                    value="${d.sim.scoreA}" 
                    data-gameid="${d.id}" 
                    data-side="team" 
-                   aria-label="${d.team1.shortName} score"
+                   aria-label="${d.team1?.shortName} score"
                    onchange="handleScoreInputChange('${d.id}', 'team', this.value)"
                    onfocus="this.select();"
                    onclick="event.stopPropagation();">
@@ -4410,32 +4574,37 @@ function renderConferenceChampionships(ccgResults) {
                    value="${d.sim.scoreB}" 
                    data-gameid="${d.id}" 
                    data-side="opp" 
-                   aria-label="${d.team2.shortName} score"
+                   aria-label="${d.team2?.shortName} score"
                    onchange="handleScoreInputChange('${d.id}', 'opp', this.value)"
                    onfocus="this.select();"
                    onclick="event.stopPropagation();">
+            ` : `
+            <span style="font-size: 1.15rem; font-weight: 800; color: ${isTeam1Winner ? 'var(--color-success)' : 'var(--color-text-dim)'}; padding: 0 6px;">${d.sim.scoreA}</span>
+            <span class="score-divider">-</span>
+            <span style="font-size: 1.15rem; font-weight: 800; color: ${!isTeam1Winner ? 'var(--color-success)' : 'var(--color-text-dim)'}; padding: 0 6px;">${d.sim.scoreB}</span>
+            `}
           </div>
           <div style="display: flex; align-items: center; gap: 4px; margin-top: 2px;">
             <span class="ccg-vs-text">${d.sim.winProbA}% - ${d.sim.winProbB}%</span>
-            ${isManual ? `<button class="reset-score-mini-btn" onclick="resetManualScore('${d.id}', event)" title="Reset to AI simulation"><i class="fa-solid fa-rotate-left"></i> Reset</button>` : ''}
+            ${isManual && !isFinalGame ? `<button class="reset-score-mini-btn" onclick="resetManualScore('${d.id}', event)" title="Reset to AI simulation"><i class="fa-solid fa-rotate-left"></i> Reset</button>` : ''}
           </div>
         </div>
 
         <div class="ccg-team-block">
-          <img src="${d.team2.logoUrl}" alt="${d.team2.name}" class="ccg-team-logo">
-          <span class="ccg-team-name" style="${!isTeam1Winner ? 'color: var(--color-success); font-weight: 800;' : ''}">${d.team2.shortName}</span>
-          <span class="ccg-team-rec">${d.team2.apRank || ''} (${d.team2.wins}-${d.team2.losses})</span>
+          <img src="${d.team2?.logoUrl || ''}" alt="${d.team2?.name || ''}" class="ccg-team-logo">
+          <span class="ccg-team-name" style="${!isTeam1Winner ? 'color: var(--color-success); font-weight: 800;' : ''}">${d.team2?.shortName || 'TBD'}</span>
+          <span class="ccg-team-rec">${rankLabel(d.team2)} (${d.team2?.wins ?? 0}-${d.team2?.losses ?? 0})</span>
         </div>
       </div>
 
       <div class="ccg-card-actions">
         <div style="font-size: 0.72rem; font-family: var(--font-mono); font-weight: 800; color: #10B981; display: flex; align-items: center; gap: 4px;">
           <i class="fa-solid fa-crown" style="color: #FFD700;"></i>
-          <span>${d.sim.winner.shortName.toUpperCase()} CHAMPION</span>
+          <span>${(d.sim.winner?.shortName || 'TBD').toUpperCase()} CHAMPION</span>
         </div>
         <button class="ccg-sim-btn" onclick="event.stopPropagation(); window.openSimModalByGameId('${d.id}');">
-          <i class="fa-solid fa-play"></i>
-          <span>Simulate</span>
+          <i class="fa-solid ${isFinalGame ? 'fa-chart-column' : 'fa-play'}"></i>
+          <span>${isFinalGame ? 'Box Score' : 'Simulate'}</span>
         </button>
       </div>
     `;
@@ -4444,11 +4613,69 @@ function renderConferenceChampionships(ccgResults) {
   });
 }
 
-// 3. Generate 12-Team CFP Field from CCG Champions and At-Large Contenders
+// 3. Generate 12-Team CFP Field from Official Bracket (when released) or Real CFP Candidates + CCG Champions
 function generate12TeamCfpField(confChamps, evaluatedTeams) {
-  // CFP Selection Committee Resume Grading Algorithm
+  const cfpFeed = (typeof CFP_POSTSEASON_DATA !== 'undefined') ? CFP_POSTSEASON_DATA : null;
+  const candMap = (cfpFeed && cfpFeed.cfpCandidates) || {};
+  const offBracket = (cfpFeed && cfpFeed.officialCfpBracket) || null;
+
+  // A. When real playoff slots come out on Selection Sunday, snap directly to official CFP seeds
+  if (offBracket && offBracket.isReleased && Array.isArray(offBracket.seeds) && offBracket.seeds.length >= 12) {
+    const officialSeeds = offBracket.seeds.slice(0, 12).map((rawSeed, idx) => {
+      const resolved = resolvePostseasonTeam(rawSeed, evaluatedTeams);
+      resolved.playoffSeed = rawSeed.playoffSeed || (idx + 1);
+      resolved.seed = resolved.playoffSeed;
+      return resolved;
+    });
+    return {
+      isOfficialBracket: true,
+      seeds: officialSeeds,
+      seed1: officialSeeds[0], seed2: officialSeeds[1], seed3: officialSeeds[2], seed4: officialSeeds[3],
+      seed5: officialSeeds[4], seed6: officialSeeds[5], seed7: officialSeeds[6], seed8: officialSeeds[7],
+      seed9: officialSeeds[8], seed10: officialSeeds[9], seed11: officialSeeds[10], seed12: officialSeeds[11]
+    };
+  }
+
+  // B. Pre-Selection Sunday: build unified candidate pool (DB teams + non-DB CFP/AP candidates like Liberty, Florida, UTSA)
+  const unifiedMap = {};
+  (evaluatedTeams || []).forEach(t => {
+    const c = candMap[t.id];
+    unifiedMap[t.id] = {
+      ...t,
+      cfpRank: c?.cfpRank ?? t.cfpRank ?? null,
+      conference: (c && c.conference && c.conference !== 'FBS') ? c.conference : (t.id === 'boisestate' ? 'Pac-12' : t.conf),
+      conf: (c && c.conference && c.conference !== 'FBS') ? c.conference : (t.id === 'boisestate' ? 'Pac-12' : t.conf)
+    };
+  });
+  Object.values(candMap).forEach(c => {
+    if (!c || !c.id || unifiedMap[c.id]) return;
+    unifiedMap[c.id] = {
+      ...c,
+      conf: c.conference || 'FBS',
+      totalWins: c.wins || 0,
+      totalLosses: c.losses || 0,
+      isCcgChamp: (confChamps || []).some(ch => isTeamMatch(ch, c.id)),
+      sumDiff: 0
+    };
+  });
+  // Update CCG champ / runner-up status for non-DB candidates
+  (confChamps || []).forEach(ch => {
+    if (ch && ch.id && unifiedMap[ch.id]) {
+      unifiedMap[ch.id].isCcgChamp = true;
+      if (typeof ch.totalWins === 'number') {
+        unifiedMap[ch.id].totalWins = ch.totalWins;
+        unifiedMap[ch.id].wins = ch.totalWins;
+      }
+      if (typeof ch.totalLosses === 'number') {
+        unifiedMap[ch.id].totalLosses = ch.totalLosses;
+        unifiedMap[ch.id].losses = ch.totalLosses;
+      }
+    }
+  });
+  const allCandidates = Object.values(unifiedMap);
+
+  // CFP Selection Committee Resume Grading Algorithm (anchored to real CFP Committee Rankings when available)
   function calcCommitteeScore(t) {
-    // FCS Cupcake Penalty: NCAA allows max 1 FCS win for bowl credit; scheduling >= 2 FCS opponents severely dilutes SOS/SOR
     let fcsCount = 0;
     if (t.schedule && Array.isArray(t.schedule)) {
       fcsCount = t.schedule.filter(g => g.oppRank === 'FCS' || g.oppBadge === 'FCS' || (g.opponent && g.opponent.includes('FCS'))).length;
@@ -4457,30 +4684,31 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
     }
     const fcsPenalty = fcsCount >= 2 ? 3000 : 0;
 
-    // Official CFP Protocol: CCG runner-up loss protection
-    // SEC/Big Ten CCG runners-up or top-8 / elite SP+ (>= 14.5) 11-1 runners-up without FCS traps receive upper-tier protection,
-    // while weak-SOS ACC/Big 12 11-2 CCG losers receive only a modest +500 CCG appearance bonus rather than jumping battle-tested 10-2 SEC/B1G teams.
     const hasFcsTrap = fcsCount >= 2;
     const apRankStr = t.apRank || '';
     const rMatch = apRankStr.match(/\d+/);
     const rNum = (apRankStr.includes('#') && rMatch) ? parseInt(rMatch[0], 10) : 99;
-    const sp = t.baseSpRating || 22.0;
+    const cfpNum = (typeof t.cfpRank === 'number' && t.cfpRank > 0) ? t.cfpRank : null;
+    const sp = typeof t.baseSpRating === 'number' ? t.baseSpRating : 10.0;
 
     const isEliteCcgRunnerUp = t.isCcgRunnerUp && !hasFcsTrap && (t.conf === 'SEC' || t.conf === 'Big Ten' || sp >= 14.5 || rNum <= 8);
     const l = isEliteCcgRunnerUp ? t.losses : (t.totalLosses !== undefined ? t.totalLosses : t.losses);
     const w = t.totalWins !== undefined ? t.totalWins : t.wins;
 
-    // Severe loss tier penalties (Committee strictly separates 0/1/2/3 loss tiers)
     let lossPts = 0;
     if (l === 0) lossPts = 20000;
     else if (l === 1) lossPts = (t.isCcgRunnerUp ? 13200 : 15000);
     else if (l === 2) lossPts = (t.isCcgRunnerUp && !hasFcsTrap ? 10500 : 10000);
     else if (l === 3) {
-      // Elite 3-loss SEC/Big Ten teams with top-12 AP rankings remain competitive for at-large consideration
       lossPts = (rNum <= 12 && (t.conf === 'SEC' || t.conf === 'Big Ten')) ? 5500 : 1000;
     } else lossPts = 0;
 
-    // AP Poll prestige tier
+    // Official CFP Committee Rank bonus + AP Poll prestige tier
+    let cfpRankPts = 0;
+    if (cfpNum !== null) {
+      cfpRankPts = Math.max(0, (26 - cfpNum) * 180);
+    }
+
     let rankPts = 0;
     if (rNum <= 5) rankPts = 3000;
     else if (rNum <= 10) rankPts = 2200;
@@ -4489,12 +4717,11 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
     else if (rNum <= 25) rankPts = 500;
     else rankPts = 0;
 
-    // Conference Strength & Actual SOS / Ranked Wins weight
     let confPts = 0;
     if (t.conf === 'SEC') confPts = 800;
     else if (t.conf === 'Big Ten') confPts = 700;
     else if (t.conf === 'ACC' || t.conf === 'Big 12') confPts = 400;
-    else if (t.conf === 'Independent') confPts = 300; // Must earn standing via ranked wins on schedule
+    else if (t.conf === 'Independent') confPts = 300;
 
     const schedArr = (t.schedule && Array.isArray(t.schedule)) ? t.schedule : ((typeof TEAMS_DATABASE !== 'undefined' && TEAMS_DATABASE[t.id]?.schedule) || []);
     let rankedWins = 0;
@@ -4506,23 +4733,23 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
       const wonProj = !g.isFinal && typeof g.projScoreUt === 'number' && g.projScoreUt > g.projScoreOpp;
       if (wonFinal || wonProj) rankedWins++;
     });
-    const sosResumePts = rankedWins > 0 ? (rankedWins * 250) : -400;
+    const sosResumePts = schedArr.length > 0 ? (rankedWins > 0 ? (rankedWins * 250) : -400) : 0;
 
-    // CFP Selection Committee Protocol Criteria #4: Key Player / Starting QB Unavailability
     const qbInj = t.qbStatus || (typeof TEAMS_DATABASE !== 'undefined' && TEAMS_DATABASE[t.id]?.qbStatus) || null;
     const qbAvailabilityPts = (qbInj && qbInj.starterOut) ? -250 : 0;
-
     const sumDiff = t.sumDiff || 0;
 
-    return lossPts + rankPts + confPts + sosResumePts + qbAvailabilityPts + (sp * 60) + (sumDiff * 2) + (w * 50) - fcsPenalty;
+    return lossPts + cfpRankPts + rankPts + confPts + sosResumePts + qbAvailabilityPts + (sp * 60) + (sumDiff * 2) + (w * 50) - fcsPenalty;
   }
 
-  // 1. Resolve 5 conference champions
-  // Power 4 champions (SEC, Big Ten, Big 12, ACC)
-  const p4Champs = confChamps.filter(c => c && c.id !== 'boisestate' && c.id !== 'unlv' && c.conf !== 'Mountain West');
+  const P4_CONFS = new Set(['SEC', 'Big Ten', 'Big 12', 'ACC']);
+  const isP4Conf = (c) => P4_CONFS.has(c?.conf || c?.conference);
+
+  // 1. Resolve 4 Power-4 conference champions + top-ranked G5/Pac-12 conference champion
+  const p4Champs = (confChamps || []).filter(c => c && isP4Conf(c));
   p4Champs.sort((a, b) => {
-    const tA = evaluatedTeams.find(t => isTeamMatch(t, a?.id)) || a;
-    const tB = evaluatedTeams.find(t => isTeamMatch(t, b?.id)) || b;
+    const tA = unifiedMap[a?.id] || a;
+    const tB = unifiedMap[b?.id] || b;
     return calcCommitteeScore(tB) - calcCommitteeScore(tA);
   });
 
@@ -4531,53 +4758,55 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
   const seed3 = p4Champs[2];
   const seed4 = p4Champs[3];
 
-  // 5th G5 Conference Champion Auto-Bid
-  const bsuEvaluated = evaluatedTeams.find(t => t.id === 'boisestate');
-  const bsuLosses = bsuEvaluated ? (bsuEvaluated.totalLosses !== undefined ? bsuEvaluated.totalLosses : bsuEvaluated.losses) : 1;
-  const mwcWinner = confChamps.find(c => c && (c.id === 'boisestate' || c.id === 'unlv' || c.conf === 'Mountain West'));
+  const g5ChampPool = (confChamps || []).filter(c => c && !isP4Conf(c)).map(c => unifiedMap[c.id] || c);
+  g5ChampPool.sort((a, b) => {
+    const cfpA = a.cfpRank || 99;
+    const cfpB = b.cfpRank || 99;
+    if (cfpA !== cfpB) return cfpA - cfpB;
+    const apMatchA = (a.apRank || '').match(/\d+/);
+    const apMatchB = (b.apRank || '').match(/\d+/);
+    const apA = (a.apRank || '').startsWith('#') && apMatchA ? parseInt(apMatchA[0], 10) : 99;
+    const apB = (b.apRank || '').startsWith('#') && apMatchB ? parseInt(apMatchB[0], 10) : 99;
+    if (apA !== apB) return apA - apB;
+    return calcCommitteeScore(b) - calcCommitteeScore(a);
+  });
 
-  let fifthChamp;
-  // Boise State only earns the #12 G5 Auto-Bid if they win the MWC AND have at most 2 total losses.
-  // If they lose 3+ games or lose the MWC title game, the G5 bid goes to AAC / G5 champion.
-  if (mwcWinner && isTeamMatch(mwcWinner, 'boisestate') && bsuLosses <= 2) {
-    fifthChamp = bsuEvaluated || TEAMS_DATABASE['boisestate'];
-  } else {
-    fifthChamp = {
-      id: 'g5-autobid',
-      name: 'AAC / G5 Champion (Auto-Bid)',
-      shortName: 'AAC / G5 Champ',
-      abbr: 'G5',
-      logoUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/ncaa.png',
-      apRank: 'AUTO-BID',
-      wins: 11,
-      losses: 2,
-      totalWins: 11,
-      totalLosses: 2,
-      conf: 'G5 Auto-Bid',
-      baseSpRating: 4.5,
-      stadium: 'Host Campus Stadium',
-      stadiumCity: 'Neutral Site',
-      colors: { primary: '#4A5568', secondary: '#CBD5E0', accent: '#718096' },
-      starPlayer: 'AAC / G5 All-Conference Star'
-    };
-  }
+  let fifthChamp = g5ChampPool[0] || {
+    id: 'g5-autobid',
+    name: 'G5 / Pac-12 Champion (Auto-Bid)',
+    shortName: 'G5 Auto-Bid',
+    abbr: 'G5',
+    logoUrl: 'https://a.espncdn.com/i/teamlogos/ncaa/500/ncaa.png',
+    apRank: 'AUTO-BID',
+    wins: 11,
+    losses: 2,
+    totalWins: 11,
+    totalLosses: 2,
+    conf: 'G5 Auto-Bid',
+    baseSpRating: 4.5,
+    stadium: 'Host Campus Stadium',
+    stadiumCity: 'Neutral Site',
+    colors: { primary: '#4A5568', secondary: '#CBD5E0', accent: '#718096' },
+    starPlayer: 'G5 Champion'
+  };
 
   // 2. All automatic bid champions
   const autoChampIds = new Set([seed1?.id, seed2?.id, seed3?.id, seed4?.id, fifthChamp?.id].filter(Boolean));
 
-  // 3. 7 At-Large Bids: strictly Power 4 and Notre Dame (G5 unranked teams cannot earn At-Large bids)
-  // Eligible teams: <= 2 regular season losses, OR elite 3-loss SEC/Big Ten teams with AP Rank <= 12 and SP+ >= 17.0
-  const atLargePool = evaluatedTeams.filter(t => {
+  // 3. 7 At-Large Bids: strictly Power 4 and Notre Dame
+  const atLargePool = allCandidates.filter(t => {
+    const confName = t.conf || t.conference;
+    const isEligibleConf = P4_CONFS.has(confName) || confName === 'Independent' || confName === 'FBS Independents' || t.id === 'notredame';
+    if (!isEligibleConf || autoChampIds.has(t.id)) return false;
+
     const regLosses = t.losses !== undefined ? t.losses : t.totalLosses;
     const apRankStr = t.apRank || '';
     const rMatch = apRankStr.match(/\d+/);
     const rNum = (apRankStr.includes('#') && rMatch) ? parseInt(rMatch[0], 10) : 99;
-    const isElite3Loss = regLosses === 3 && rNum <= 12 && (t.conf === 'SEC' || t.conf === 'Big Ten') && (t.baseSpRating || 0) >= 17.0;
+    const cfpNum = t.cfpRank || 99;
+    const isElite3Loss = regLosses === 3 && (rNum <= 15 || cfpNum <= 12) && (confName === 'SEC' || confName === 'Big Ten');
 
-    return t.conf !== 'Mountain West' &&
-      !autoChampIds.has(t.id) &&
-      t.id !== 'boisestate' &&
-      (regLosses <= 2 || isElite3Loss);
+    return regLosses <= 2 || isElite3Loss;
   });
   atLargePool.sort((a, b) => calcCommitteeScore(b) - calcCommitteeScore(a));
 
@@ -4595,7 +4824,7 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
   // Synchronize true post-CCG records and seeds onto all 12 seed objects
   seeds.forEach((s, idx) => {
     s.playoffSeed = idx + 1;
-    const match = evaluatedTeams.find(t => isTeamMatch(t, s.id));
+    const match = unifiedMap[s.id] || evaluatedTeams.find(t => isTeamMatch(t, s.id));
     if (match) {
       s.totalWins = match.totalWins;
       s.totalLosses = match.totalLosses;
@@ -4605,6 +4834,7 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
   });
 
   return {
+    isOfficialBracket: false,
     seeds,
     seed1, seed2, seed3, seed4,
     seed5, seed6, seed7, seed8,
@@ -4612,27 +4842,37 @@ function generate12TeamCfpField(confChamps, evaluatedTeams) {
   };
 }
 
-// 4. Simulate Full 12-Team Playoff Bracket
+// 4. Simulate Full 12-Team Playoff Bracket (Using Official CFP Slots & Bowls when Released)
 function simulatePlayoffBracket(cfp) {
-  // Helper to register playoff game for modal simulation
-  const registerPlayoffGame = (id, roundName, bowlName, teamA, teamB, sim, stadium, location) => {
+  const offGames = (typeof CFP_POSTSEASON_DATA !== 'undefined' && CFP_POSTSEASON_DATA.officialCfpBracket?.games) || {};
+
+  const registerPlayoffGame = (id, roundName, bowlName, teamA, teamB, sim, stadium, location, offMeta = null) => {
     state.postseasonGames[id] = {
       id,
       week: roundName,
       isPostseason: true,
+      isFinal: !!(sim.isFinal || offMeta?.isFinal),
       teamA: teamA,
       teamB: teamB,
       opponent: teamB?.name || 'Playoff Challenger',
       oppAbbr: teamB?.abbr || teamB?.shortName || 'CFP',
-      oppRank: teamB?.apRank || 'TOP 12',
-      oppColor: (TEAMS_DATABASE[teamB?.id] || {}).colors?.primary || '#333333',
+      oppRank: teamB?.cfpRank ? `#${teamB.cfpRank} CFP` : (teamB?.apRank || 'TOP 12'),
+      oppColor: (TEAMS_DATABASE[teamB?.id] || teamB?.colors)?.primary || '#333333',
       oppLogoUrl: teamB?.logoUrl || (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS[teamB?.abbr] : '') || '',
       isHome: false,
       stadium: bowlName ? `${bowlName} (${stadium})` : stadium,
       location,
+      date: offMeta?.date || '',
+      kickoffTime: offMeta?.kickoffTime || '',
+      tv: offMeta?.tv || '',
+      vegasSpread: offMeta?.vegasSpread,
+      overUnder: offMeta?.overUnder,
+      oddsProvider: offMeta?.oddsProvider || 'CFB Prophet Projected',
       isMarquee: true,
       projScoreUt: sim.scoreA,
       projScoreOpp: sim.scoreB,
+      actualScoreUt: sim.isFinal ? sim.scoreA : undefined,
+      actualScoreOpp: sim.isFinal ? sim.scoreB : undefined,
       baseWinProb: sim.winProbA,
       scoutReport: {
         xFactor: `Championship survival and advancement at ${bowlName || stadium}.`,
@@ -4642,68 +4882,104 @@ function simulatePlayoffBracket(cfp) {
     };
   };
 
-  // 1. First Round (On-Campus)
-  const simFR1 = simulatePostseasonMatchup(cfp.seed5, cfp.seed12, { gameId: 'playoff-fr1', isHomeA: true });
-  const simFR2 = simulatePostseasonMatchup(cfp.seed6, cfp.seed11, { gameId: 'playoff-fr2', isHomeA: true });
-  const simFR3 = simulatePostseasonMatchup(cfp.seed7, cfp.seed10, { gameId: 'playoff-fr3', isHomeA: true });
-  const simFR4 = simulatePostseasonMatchup(cfp.seed8, cfp.seed9, { gameId: 'playoff-fr4', isHomeA: true });
+  // Match official First Round games if released
+  const findOffCfpGame = (slotKey, teamA, teamB) => {
+    if (offGames[slotKey]?.teamA && offGames[slotKey]?.teamB) return offGames[slotKey];
+    if (cfp.isOfficialBracket) {
+      return Object.values(offGames).find(g =>
+        g && g.teamA && g.teamB &&
+        ((isTeamMatch(g.teamA, teamA?.id) && isTeamMatch(g.teamB, teamB?.id)) ||
+         (isTeamMatch(g.teamA, teamB?.id) && isTeamMatch(g.teamB, teamA?.id)))
+      ) || offGames[slotKey] || null;
+    }
+    return offGames[slotKey] || null;
+  };
 
-  registerPlayoffGame('playoff-fr1', 'CFP FIRST ROUND', '', cfp.seed5, cfp.seed12, simFR1, cfp.seed5?.stadium || 'Campus Stadium', cfp.seed5?.stadiumCity || 'On Campus');
-  registerPlayoffGame('playoff-fr2', 'CFP FIRST ROUND', '', cfp.seed6, cfp.seed11, simFR2, cfp.seed6?.stadium || 'Campus Stadium', cfp.seed6?.stadiumCity || 'On Campus');
-  registerPlayoffGame('playoff-fr3', 'CFP FIRST ROUND', '', cfp.seed7, cfp.seed10, simFR3, cfp.seed7?.stadium || 'Campus Stadium', cfp.seed7?.stadiumCity || 'On Campus');
-  registerPlayoffGame('playoff-fr4', 'CFP FIRST ROUND', '', cfp.seed8, cfp.seed9, simFR4, cfp.seed8?.stadium || 'Campus Stadium', cfp.seed8?.stadiumCity || 'On Campus');
+  // 1. First Round (On-Campus, Dec 18-19, 2026)
+  const offFR1 = findOffCfpGame('playoff-fr1', cfp.seed5, cfp.seed12);
+  const offFR2 = findOffCfpGame('playoff-fr2', cfp.seed6, cfp.seed11);
+  const offFR3 = findOffCfpGame('playoff-fr3', cfp.seed7, cfp.seed10);
+  const offFR4 = findOffCfpGame('playoff-fr4', cfp.seed8, cfp.seed9);
+
+  const fr1A = (cfp.isOfficialBracket && offFR1?.teamA) ? resolvePostseasonTeam(offFR1.teamA, cfp.seeds) : cfp.seed5;
+  const fr1B = (cfp.isOfficialBracket && offFR1?.teamB) ? resolvePostseasonTeam(offFR1.teamB, cfp.seeds) : cfp.seed12;
+  const fr2A = (cfp.isOfficialBracket && offFR2?.teamA) ? resolvePostseasonTeam(offFR2.teamA, cfp.seeds) : cfp.seed6;
+  const fr2B = (cfp.isOfficialBracket && offFR2?.teamB) ? resolvePostseasonTeam(offFR2.teamB, cfp.seeds) : cfp.seed11;
+  const fr3A = (cfp.isOfficialBracket && offFR3?.teamA) ? resolvePostseasonTeam(offFR3.teamA, cfp.seeds) : cfp.seed7;
+  const fr3B = (cfp.isOfficialBracket && offFR3?.teamB) ? resolvePostseasonTeam(offFR3.teamB, cfp.seeds) : cfp.seed10;
+  const fr4A = (cfp.isOfficialBracket && offFR4?.teamA) ? resolvePostseasonTeam(offFR4.teamA, cfp.seeds) : cfp.seed8;
+  const fr4B = (cfp.isOfficialBracket && offFR4?.teamB) ? resolvePostseasonTeam(offFR4.teamB, cfp.seeds) : cfp.seed9;
+
+  const simFR1 = simulatePostseasonMatchup(fr1A, fr1B, { gameId: 'playoff-fr1', isHomeA: true, vegasSpread: offFR1?.vegasSpread, overUnder: offFR1?.overUnder, officialGame: offFR1 });
+  const simFR2 = simulatePostseasonMatchup(fr2A, fr2B, { gameId: 'playoff-fr2', isHomeA: true, vegasSpread: offFR2?.vegasSpread, overUnder: offFR2?.overUnder, officialGame: offFR2 });
+  const simFR3 = simulatePostseasonMatchup(fr3A, fr3B, { gameId: 'playoff-fr3', isHomeA: true, vegasSpread: offFR3?.vegasSpread, overUnder: offFR3?.overUnder, officialGame: offFR3 });
+  const simFR4 = simulatePostseasonMatchup(fr4A, fr4B, { gameId: 'playoff-fr4', isHomeA: true, vegasSpread: offFR4?.vegasSpread, overUnder: offFR4?.overUnder, officialGame: offFR4 });
+
+  registerPlayoffGame('playoff-fr1', 'CFP FIRST ROUND', '', fr1A, fr1B, simFR1, offFR1?.stadium || fr1A?.stadium || 'Campus Stadium', offFR1?.location || fr1A?.stadiumCity || 'On Campus', offFR1);
+  registerPlayoffGame('playoff-fr2', 'CFP FIRST ROUND', '', fr2A, fr2B, simFR2, offFR2?.stadium || fr2A?.stadium || 'Campus Stadium', offFR2?.location || fr2A?.stadiumCity || 'On Campus', offFR2);
+  registerPlayoffGame('playoff-fr3', 'CFP FIRST ROUND', '', fr3A, fr3B, simFR3, offFR3?.stadium || fr3A?.stadium || 'Campus Stadium', offFR3?.location || fr3A?.stadiumCity || 'On Campus', offFR3);
+  registerPlayoffGame('playoff-fr4', 'CFP FIRST ROUND', '', fr4A, fr4B, simFR4, offFR4?.stadium || fr4A?.stadium || 'Campus Stadium', offFR4?.location || fr4A?.stadiumCity || 'On Campus', offFR4);
 
   const fr1Winner = simFR1.winner;
   const fr2Winner = simFR2.winner;
   const fr3Winner = simFR3.winner;
   const fr4Winner = simFR4.winner;
 
-  // 2. Quarterfinals (NY6 Bowls)
-  const simQF1 = simulatePostseasonMatchup(cfp.seed1, fr4Winner, { gameId: 'playoff-qf1' }); // Sugar/Rose
-  const simQF2 = simulatePostseasonMatchup(cfp.seed2, fr3Winner, { gameId: 'playoff-qf2' }); // Rose/Sugar
-  const simQF3 = simulatePostseasonMatchup(cfp.seed3, fr2Winner, { gameId: 'playoff-qf3' }); // Peach
-  const simQF4 = simulatePostseasonMatchup(cfp.seed4, fr1Winner, { gameId: 'playoff-qf4' }); // Fiesta
+  // 2. Quarterfinals (2026-27 NY6 Bowls: Fiesta, Cotton, Rose, Peach)
+  const offQF1 = findOffCfpGame('playoff-qf-fiesta', cfp.seed1, fr4Winner);
+  const offQF2 = findOffCfpGame('playoff-qf-rose', cfp.seed2, fr3Winner);
+  const offQF3 = findOffCfpGame('playoff-qf-peach', cfp.seed3, fr2Winner);
+  const offQF4 = findOffCfpGame('playoff-qf-cotton', cfp.seed4, fr1Winner);
 
-  registerPlayoffGame('playoff-qf1', 'CFP QUARTERFINAL', 'Allstate Sugar Bowl', cfp.seed1, fr4Winner, simQF1, 'Caesars Superdome', 'New Orleans, LA');
-  registerPlayoffGame('playoff-qf2', 'CFP QUARTERFINAL', 'Rose Bowl Game', cfp.seed2, fr3Winner, simQF2, 'Rose Bowl Stadium', 'Pasadena, CA');
-  registerPlayoffGame('playoff-qf3', 'CFP QUARTERFINAL', 'Chick-fil-A Peach Bowl', cfp.seed3, fr2Winner, simQF3, 'Mercedes-Benz Stadium', 'Atlanta, GA');
-  registerPlayoffGame('playoff-qf4', 'CFP QUARTERFINAL', 'Vrbo Fiesta Bowl', cfp.seed4, fr1Winner, simQF4, 'State Farm Stadium', 'Glendale, AZ');
+  const simQF1 = simulatePostseasonMatchup(cfp.seed1, fr4Winner, { gameId: 'playoff-qf1', vegasSpread: offQF1?.vegasSpread, overUnder: offQF1?.overUnder, officialGame: offQF1 });
+  const simQF2 = simulatePostseasonMatchup(cfp.seed2, fr3Winner, { gameId: 'playoff-qf2', vegasSpread: offQF2?.vegasSpread, overUnder: offQF2?.overUnder, officialGame: offQF2 });
+  const simQF3 = simulatePostseasonMatchup(cfp.seed3, fr2Winner, { gameId: 'playoff-qf3', vegasSpread: offQF3?.vegasSpread, overUnder: offQF3?.overUnder, officialGame: offQF3 });
+  const simQF4 = simulatePostseasonMatchup(cfp.seed4, fr1Winner, { gameId: 'playoff-qf4', vegasSpread: offQF4?.vegasSpread, overUnder: offQF4?.overUnder, officialGame: offQF4 });
+
+  registerPlayoffGame('playoff-qf1', 'CFP QUARTERFINAL', 'Vrbo Fiesta Bowl', cfp.seed1, fr4Winner, simQF1, 'State Farm Stadium', 'Glendale, AZ', offQF1);
+  registerPlayoffGame('playoff-qf2', 'CFP QUARTERFINAL', 'Rose Bowl Game', cfp.seed2, fr3Winner, simQF2, 'Rose Bowl Stadium', 'Pasadena, CA', offQF2);
+  registerPlayoffGame('playoff-qf3', 'CFP QUARTERFINAL', 'Chick-fil-A Peach Bowl', cfp.seed3, fr2Winner, simQF3, 'Mercedes-Benz Stadium', 'Atlanta, GA', offQF3);
+  registerPlayoffGame('playoff-qf4', 'CFP QUARTERFINAL', 'Goodyear Cotton Bowl', cfp.seed4, fr1Winner, simQF4, 'AT&T Stadium', 'Arlington, TX', offQF4);
 
   const qf1Winner = simQF1.winner;
   const qf2Winner = simQF2.winner;
   const qf3Winner = simQF3.winner;
   const qf4Winner = simQF4.winner;
 
-  // 3. Semifinals
-  const simSemi1 = simulatePostseasonMatchup(qf1Winner, qf4Winner, { gameId: 'playoff-sf1' }); // Orange Bowl
-  const simSemi2 = simulatePostseasonMatchup(qf2Winner, qf3Winner, { gameId: 'playoff-sf2' }); // Cotton Bowl
+  // 3. Semifinals (2026-27: Orange Bowl & Sugar Bowl)
+  const offSF1 = findOffCfpGame('playoff-sf-orange', qf1Winner, qf4Winner);
+  const offSF2 = findOffCfpGame('playoff-sf-sugar', qf2Winner, qf3Winner);
 
-  registerPlayoffGame('playoff-sf1', 'CFP SEMIFINAL', 'Capital One Orange Bowl', qf1Winner, qf4Winner, simSemi1, 'Hard Rock Stadium', 'Miami Gardens, FL');
-  registerPlayoffGame('playoff-sf2', 'CFP SEMIFINAL', 'Goodyear Cotton Bowl', qf2Winner, qf3Winner, simSemi2, 'AT&T Stadium', 'Arlington, TX');
+  const simSemi1 = simulatePostseasonMatchup(qf1Winner, qf4Winner, { gameId: 'playoff-sf1', vegasSpread: offSF1?.vegasSpread, overUnder: offSF1?.overUnder, officialGame: offSF1 });
+  const simSemi2 = simulatePostseasonMatchup(qf2Winner, qf3Winner, { gameId: 'playoff-sf2', vegasSpread: offSF2?.vegasSpread, overUnder: offSF2?.overUnder, officialGame: offSF2 });
+
+  registerPlayoffGame('playoff-sf1', 'CFP SEMIFINAL', 'Capital One Orange Bowl', qf1Winner, qf4Winner, simSemi1, 'Hard Rock Stadium', 'Miami Gardens, FL', offSF1);
+  registerPlayoffGame('playoff-sf2', 'CFP SEMIFINAL', 'Allstate Sugar Bowl', qf2Winner, qf3Winner, simSemi2, 'Caesars Superdome', 'New Orleans, LA', offSF2);
 
   const semi1Winner = simSemi1.winner;
   const semi2Winner = simSemi2.winner;
 
-  // 4. National Championship
-  const simNatty = simulatePostseasonMatchup(semi1Winner, semi2Winner, { gameId: 'playoff-natty' });
-  registerPlayoffGame('playoff-natty', 'NATIONAL CHAMPIONSHIP', 'CFP National Championship', semi1Winner, semi2Winner, simNatty, 'Mercedes-Benz Stadium', 'Atlanta, GA');
+  // 4. National Championship (Allegiant Stadium, Las Vegas, NV - Jan 25, 2027)
+  const offNatty = findOffCfpGame('playoff-natty', semi1Winner, semi2Winner);
+  const simNatty = simulatePostseasonMatchup(semi1Winner, semi2Winner, { gameId: 'playoff-natty', vegasSpread: offNatty?.vegasSpread, overUnder: offNatty?.overUnder, officialGame: offNatty });
+  registerPlayoffGame('playoff-natty', 'NATIONAL CHAMPIONSHIP', 'CFP National Championship', semi1Winner, semi2Winner, simNatty, 'Allegiant Stadium', 'Las Vegas, NV', offNatty);
 
   return {
     cfp,
-    fr1: { teamA: cfp.seed5, teamB: cfp.seed12, sim: simFR1, id: 'playoff-fr1', label: 'First Round (On-Campus)' },
-    fr2: { teamA: cfp.seed6, teamB: cfp.seed11, sim: simFR2, id: 'playoff-fr2', label: 'First Round (On-Campus)' },
-    fr3: { teamA: cfp.seed7, teamB: cfp.seed10, sim: simFR3, id: 'playoff-fr3', label: 'First Round (On-Campus)' },
-    fr4: { teamA: cfp.seed8, teamB: cfp.seed9, sim: simFR4, id: 'playoff-fr4', label: 'First Round (On-Campus)' },
+    fr1: { teamA: fr1A, teamB: fr1B, sim: simFR1, id: 'playoff-fr1', label: 'First Round (On-Campus)', isFinal: !!simFR1.isFinal },
+    fr2: { teamA: fr2A, teamB: fr2B, sim: simFR2, id: 'playoff-fr2', label: 'First Round (On-Campus)', isFinal: !!simFR2.isFinal },
+    fr3: { teamA: fr3A, teamB: fr3B, sim: simFR3, id: 'playoff-fr3', label: 'First Round (On-Campus)', isFinal: !!simFR3.isFinal },
+    fr4: { teamA: fr4A, teamB: fr4B, sim: simFR4, id: 'playoff-fr4', label: 'First Round (On-Campus)', isFinal: !!simFR4.isFinal },
 
-    qf1: { teamA: cfp.seed1, teamB: fr4Winner, sim: simQF1, id: 'playoff-qf1', bowl: 'Allstate Sugar Bowl (New Orleans)' },
-    qf2: { teamA: cfp.seed2, teamB: fr3Winner, sim: simQF2, id: 'playoff-qf2', bowl: 'Rose Bowl Game (Pasadena)' },
-    qf3: { teamA: cfp.seed3, teamB: fr2Winner, sim: simQF3, id: 'playoff-qf3', bowl: 'Chick-fil-A Peach Bowl (Atlanta)' },
-    qf4: { teamA: cfp.seed4, teamB: fr1Winner, sim: simQF4, id: 'playoff-qf4', bowl: 'Vrbo Fiesta Bowl (Glendale)' },
+    qf1: { teamA: cfp.seed1, teamB: fr4Winner, sim: simQF1, id: 'playoff-qf1', bowl: 'Vrbo Fiesta Bowl (Glendale)', isFinal: !!simQF1.isFinal },
+    qf2: { teamA: cfp.seed2, teamB: fr3Winner, sim: simQF2, id: 'playoff-qf2', bowl: 'Rose Bowl Game (Pasadena)', isFinal: !!simQF2.isFinal },
+    qf3: { teamA: cfp.seed3, teamB: fr2Winner, sim: simQF3, id: 'playoff-qf3', bowl: 'Chick-fil-A Peach Bowl (Atlanta)', isFinal: !!simQF3.isFinal },
+    qf4: { teamA: cfp.seed4, teamB: fr1Winner, sim: simQF4, id: 'playoff-qf4', bowl: 'Goodyear Cotton Bowl (Arlington)', isFinal: !!simQF4.isFinal },
 
-    sf1: { teamA: qf1Winner, teamB: qf4Winner, sim: simSemi1, id: 'playoff-sf1', bowl: 'Orange Bowl Semifinal (Miami)' },
-    sf2: { teamA: qf2Winner, teamB: qf3Winner, sim: simSemi2, id: 'playoff-sf2', bowl: 'Cotton Bowl Semifinal (Dallas)' },
+    sf1: { teamA: qf1Winner, teamB: qf4Winner, sim: simSemi1, id: 'playoff-sf1', bowl: 'Orange Bowl Semifinal (Miami)', isFinal: !!simSemi1.isFinal },
+    sf2: { teamA: qf2Winner, teamB: qf3Winner, sim: simSemi2, id: 'playoff-sf2', bowl: 'Sugar Bowl Semifinal (New Orleans)', isFinal: !!simSemi2.isFinal },
 
-    natty: { teamA: semi1Winner, teamB: semi2Winner, sim: simNatty, id: 'playoff-natty', bowl: 'CFP National Championship' },
+    natty: { teamA: semi1Winner, teamB: semi2Winner, sim: simNatty, id: 'playoff-natty', bowl: 'CFP National Championship', isFinal: !!simNatty.isFinal },
 
     nationalChampion: simNatty.winner,
     runnerUp: simNatty.loser
@@ -4908,38 +5184,38 @@ function renderPlayoffBracket(totalWins, cfpSeed, playoffData) {
         <span style="font-size: 0.68rem; opacity: 0.8;">DEC 31 - JAN 1</span>
       </div>
 
-      <!-- QF1: Sugar Bowl -->
-      ${renderPlayoffMatchupBox(p.qf1, 1, 8, 'Sugar Bowl (New Orleans)')}
+      <!-- QF1: Fiesta Bowl -->
+      ${renderPlayoffMatchupBox(p.qf1, 1, 8, 'Vrbo Fiesta Bowl (Glendale)')}
 
       <!-- QF2: Rose Bowl -->
       ${renderPlayoffMatchupBox(p.qf2, 2, 7, 'Rose Bowl Game (Pasadena)')}
 
       <!-- QF3: Peach Bowl -->
-      ${renderPlayoffMatchupBox(p.qf3, 3, 6, 'Chick-fil-A Peach Bowl')}
+      ${renderPlayoffMatchupBox(p.qf3, 3, 6, 'Chick-fil-A Peach Bowl (Atlanta)')}
 
-      <!-- QF4: Fiesta Bowl -->
-      ${renderPlayoffMatchupBox(p.qf4, 4, 12, 'Vrbo Fiesta Bowl')}
+      <!-- QF4: Cotton Bowl -->
+      ${renderPlayoffMatchupBox(p.qf4, 4, 12, 'Goodyear Cotton Bowl (Arlington)')}
     </div>
 
     <!-- SEMIFINALS -->
     <div class="playoff-round-card">
       <div class="round-header">
-        <span>SEMIFINALS (COTTON / ORANGE)</span>
-        <span style="font-size: 0.68rem; opacity: 0.8;">JAN 8-9</span>
+        <span>SEMIFINALS (ORANGE / SUGAR)</span>
+        <span style="font-size: 0.68rem; opacity: 0.8;">JAN 14-15</span>
       </div>
 
       <!-- SF1: Orange Bowl -->
       ${renderPlayoffMatchupBox(p.sf1, 1, 4, 'Orange Bowl (Miami)')}
 
-      <!-- SF2: Cotton Bowl -->
-      ${renderPlayoffMatchupBox(p.sf2, 2, 3, 'Cotton Bowl Classic (Dallas)')}
+      <!-- SF2: Sugar Bowl -->
+      ${renderPlayoffMatchupBox(p.sf2, 2, 3, 'Sugar Bowl (New Orleans)')}
     </div>
 
     <!-- NATIONAL CHAMPIONSHIP -->
     <div class="playoff-round-card" style="border-color: #FFD700; background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(0, 0, 0, 0.6));">
       <div class="round-header" style="color: #FFD700;">
         <span><i class="fa-solid fa-trophy"></i> NATIONAL CHAMPIONSHIP</span>
-        <span style="font-size: 0.68rem; opacity: 0.8;">JAN 18, 2027</span>
+        <span style="font-size: 0.68rem; opacity: 0.8;">JAN 25, 2027</span>
       </div>
 
       <!-- Natty Showdown -->
@@ -4971,7 +5247,7 @@ function renderPlayoffBracket(totalWins, cfpSeed, playoffData) {
         </div>
 
         <div class="playoff-result-badge" style="display: flex; justify-content: space-between; align-items: center;">
-          <span style="color: var(--color-text-dim);">Mercedes-Benz Stadium (Atlanta)</span>
+          <span style="color: var(--color-text-dim);">Allegiant Stadium (Las Vegas)</span>
           <div style="display: flex; align-items: center; gap: 6px;">
             <span class="playoff-win-tag" style="color: #FFD700;"><i class="fa-solid fa-crown"></i> ${nattyChamp?.shortName?.toUpperCase()} CHAMPION</span>
             ${!p.natty?.isFinal ? `
@@ -5151,7 +5427,7 @@ function calcActiveTeamTotalRecord(teamId, regWins, regLosses, ccgResults, playo
   let outcomeTitle = 'Regular Season';
 
   // 1. Check Conference Championship
-  const ccgGames = [ccgResults.sec, ccgResults.b1g, ccgResults.big12, ccgResults.acc, ccgResults.mwc];
+  const ccgGames = ccgResults.allGames || [ccgResults.sec, ccgResults.b1g, ccgResults.big12, ccgResults.acc, ccgResults.mwc];
   const userCcg = ccgGames.find(g => g && (isTeamMatch(g.team1, teamId) || isTeamMatch(g.team2, teamId)));
   if (userCcg) {
     const isWinner = isTeamMatch(userCcg.sim?.winner, teamId);
@@ -8203,14 +8479,26 @@ function runCfpMonteCarloSeasonSims(numSims = 10000) {
   const teamIds = Object.keys(TEAMS_DATABASE);
   const stats = {};
 
+  const offBracket = (typeof CFP_POSTSEASON_DATA !== 'undefined' && CFP_POSTSEASON_DATA.officialCfpBracket) || null;
+  const offSeedIds = new Set();
+  const offByeIds = new Set();
+  if (offBracket && offBracket.isReleased && Array.isArray(offBracket.seeds)) {
+    offBracket.seeds.forEach((s, idx) => {
+      if (!s || !s.id) return;
+      offSeedIds.add(s.id);
+      if (idx < 4) offByeIds.add(s.id);
+    });
+  }
+
   teamIds.forEach(tid => {
     const t = TEAMS_DATABASE[tid];
+    const cand = (typeof CFP_POSTSEASON_DATA !== 'undefined' && CFP_POSTSEASON_DATA.cfpCandidates?.[tid]) || null;
     stats[tid] = {
       id: tid,
       name: t.name,
       shortName: t.shortName,
-      conference: t.conference,
-      apRank: t.apRank,
+      conference: (cand && cand.conference) || t.conference,
+      apRank: (cand && cand.apRank) || t.apRank,
       logoUrl: t.logoUrl || (typeof ESPN_LOGOS !== 'undefined' ? ESPN_LOGOS[t.abbr] : ''),
       colors: t.colors,
       nattyCount: 0,
@@ -8232,6 +8520,38 @@ function runCfpMonteCarloSeasonSims(numSims = 10000) {
     });
   });
 
+  if (offSeedIds.size >= 12) {
+    // Official CFP Bracket released: snap CFP% and Bye% to real playoff slots and simulate bracket outcomes
+    for (let s = 0; s < numSims; s++) {
+      const top12 = [];
+      teamIds.forEach(tid => {
+        let w = 0;
+        (teamSimData[tid] || []).forEach(g => {
+          if (Math.random() < g.prob) w++;
+        });
+        stats[tid].totalWins += w;
+        if (offSeedIds.has(tid)) {
+          stats[tid].cfpCount++;
+          if (offByeIds.has(tid)) stats[tid].byeCount++;
+          top12.push({ id: tid, baseSp: TEAMS_DATABASE[tid]?.baseSpRating || 20 });
+        }
+      });
+      let totalWeight = 0;
+      const weights = top12.map((t) => {
+        const w = Math.max(1, (t.baseSp + 10));
+        totalWeight += w;
+        return w;
+      });
+      let r = Math.random() * totalWeight;
+      for (let i = 0; i < top12.length; i++) {
+        r -= weights[i];
+        if (r <= 0) {
+          stats[top12[i].id].nattyCount++;
+          break;
+        }
+      }
+    }
+  } else {
   for (let s = 0; s < numSims; s++) {
     const seasonResults = [];
 
@@ -8287,6 +8607,7 @@ function runCfpMonteCarloSeasonSims(numSims = 10000) {
         break;
       }
     }
+  }
   }
 
   const matrixList = teamIds.map(tid => {
