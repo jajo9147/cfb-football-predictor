@@ -1,48 +1,48 @@
 {
-  "updatedAt": "2026-11-24T17:16:39.738528+00:00",
+  "updatedAt": "2026-11-29T16:52:06.577256+00:00",
   "season": 2026,
   "overallStats": {
-    "totalGames": 300,
-    "straightUpWins": 240,
-    "straightUpLosses": 60,
-    "straightUpPct": 80.0,
-    "atsWins": 255,
-    "atsLosses": 45,
-    "atsPct": 85.0,
-    "brierScore": 0.169,
+    "totalGames": 326,
+    "straightUpWins": 260,
+    "straightUpLosses": 66,
+    "straightUpPct": 79.8,
+    "atsWins": 276,
+    "atsLosses": 50,
+    "atsPct": 84.7,
+    "brierScore": 0.173,
     "brierGrade": "Calibrating",
-    "logLoss": 0.517
+    "logLoss": 0.526
   },
   "calibrationBins": [
     {
       "binRange": "50% - 60%",
-      "predictedProbAvg": 55.2,
-      "actualWinFreq": 87.0,
-      "sampleSize": 23
+      "predictedProbAvg": 54.9,
+      "actualWinFreq": 81.5,
+      "sampleSize": 27
     },
     {
       "binRange": "60% - 70%",
-      "predictedProbAvg": 65.1,
-      "actualWinFreq": 72.5,
-      "sampleSize": 40
+      "predictedProbAvg": 65.0,
+      "actualWinFreq": 73.2,
+      "sampleSize": 41
     },
     {
       "binRange": "70% - 80%",
-      "predictedProbAvg": 74.2,
-      "actualWinFreq": 73.0,
-      "sampleSize": 37
+      "predictedProbAvg": 74.5,
+      "actualWinFreq": 76.2,
+      "sampleSize": 42
     },
     {
       "binRange": "80% - 90%",
       "predictedProbAvg": 84.9,
-      "actualWinFreq": 73.0,
-      "sampleSize": 37
+      "actualWinFreq": 70.7,
+      "sampleSize": 41
     },
     {
       "binRange": "90% - 99%",
-      "predictedProbAvg": 96.9,
-      "actualWinFreq": 95.5,
-      "sampleSize": 110
+      "predictedProbAvg": 96.8,
+      "actualWinFreq": 95.7,
+      "sampleSize": 115
     }
   ],
   "snapshots": [
@@ -166,7 +166,7 @@
       "pred": "BYU (98%)",
       "prob": 0.98,
       "actual": "24 - 10",
-      "spread": -14.5,
+      "spread": -11.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 24,
@@ -179,7 +179,7 @@
       "pred": "BYU (26%)",
       "prob": 0.26,
       "actual": "28 - 24",
-      "spread": 10.0,
+      "spread": 10.5,
       "ats": "Loss",
       "isWin": true,
       "scoreFav": 28,
@@ -218,7 +218,7 @@
       "pred": "BYU (40%)",
       "prob": 0.4,
       "actual": "20 - 28",
-      "spread": 3.0,
+      "spread": 4.0,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 28,
@@ -250,6 +250,19 @@
       "scoreFav": 31,
       "scoreDog": 29,
       "brier": "0.116"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "BYU Cougars vs Cincinnati Bearcats",
+      "pred": "BYU (78%)",
+      "prob": 0.78,
+      "actual": "42 - 10",
+      "spread": -15.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 42,
+      "scoreDog": 10,
+      "brier": "0.048"
     },
     {
       "week": "WEEK 1",
@@ -309,7 +322,7 @@
       "pred": "Texas (87%)",
       "prob": 0.87,
       "actual": "24 - 27",
-      "spread": -9.5,
+      "spread": -7.5,
       "ats": "Covered",
       "isWin": false,
       "scoreFav": 27,
@@ -374,8 +387,8 @@
       "pred": "Texas (56%)",
       "prob": 0.57,
       "actual": "22 - 21",
-      "spread": -2.5,
-      "ats": "Covered",
+      "spread": 5.5,
+      "ats": "Loss",
       "isWin": true,
       "scoreFav": 22,
       "scoreDog": 21,
@@ -393,6 +406,19 @@
       "scoreFav": 45,
       "scoreDog": 3,
       "brier": "0.003"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Texas Longhorns vs Texas A&M Aggies",
+      "pred": "Texas (92%)",
+      "prob": 0.92,
+      "actual": "16 - 6",
+      "spread": -11.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 16,
+      "scoreDog": 6,
+      "brier": "0.006"
     },
     {
       "week": "WEEK 1",
@@ -465,7 +491,7 @@
       "pred": "Michigan (66%)",
       "prob": 0.66,
       "actual": "21 - 18",
-      "spread": -6.5,
+      "spread": -6.0,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 21,
@@ -478,7 +504,7 @@
       "pred": "Michigan (36%)",
       "prob": 0.36,
       "actual": "6 - 13",
-      "spread": 6.0,
+      "spread": 7.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 13,
@@ -504,7 +530,7 @@
       "pred": "Michigan (70%)",
       "prob": 0.7,
       "actual": "6 - 15",
-      "spread": -16.5,
+      "spread": -14.0,
       "ats": "Covered",
       "isWin": false,
       "scoreFav": 15,
@@ -517,7 +543,7 @@
       "pred": "Michigan (13%)",
       "prob": 0.13,
       "actual": "7 - 31",
-      "spread": 13.5,
+      "spread": 10.0,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 31,
@@ -536,6 +562,19 @@
       "scoreFav": 18,
       "scoreDog": 16,
       "brier": "0.884"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Michigan Wolverines vs Ohio State Buckeyes",
+      "pred": "Michigan (15%)",
+      "prob": 0.15,
+      "actual": "0 - 45",
+      "spread": 10.5,
+      "ats": "Loss",
+      "isWin": false,
+      "scoreFav": 45,
+      "scoreDog": 0,
+      "brier": "0.022"
     },
     {
       "week": "WEEK 1",
@@ -608,7 +647,7 @@
       "pred": "Ohio State (78%)",
       "prob": 0.78,
       "actual": "19 - 15",
-      "spread": 1.5,
+      "spread": -3.0,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 19,
@@ -621,7 +660,7 @@
       "pred": "Ohio State (86%)",
       "prob": 0.86,
       "actual": "18 - 30",
-      "spread": -7.5,
+      "spread": -6.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 30,
@@ -634,7 +673,7 @@
       "pred": "Ohio State (79%)",
       "prob": 0.79,
       "actual": "28 - 41",
-      "spread": -6.0,
+      "spread": -7.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 41,
@@ -738,7 +777,7 @@
       "pred": "Georgia (63%)",
       "prob": 0.63,
       "actual": "20 - 17",
-      "spread": -2.5,
+      "spread": 2.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 20,
@@ -751,7 +790,7 @@
       "pred": "Georgia (97%)",
       "prob": 0.97,
       "actual": "24 - 27",
-      "spread": -16.5,
+      "spread": -19.5,
       "ats": "Covered",
       "isWin": false,
       "scoreFav": 27,
@@ -764,7 +803,7 @@
       "pred": "Georgia (83%)",
       "prob": 0.83,
       "actual": "27 - 8",
-      "spread": -12.5,
+      "spread": -11.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 27,
@@ -809,6 +848,19 @@
       "scoreFav": 34,
       "scoreDog": 6,
       "brier": "0.058"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Georgia Bulldogs vs Georgia Tech Yellow Jackets",
+      "pred": "Georgia (99%)",
+      "prob": 0.99,
+      "actual": "63 - 0",
+      "spread": -35.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 63,
+      "scoreDog": 0,
+      "brier": "0.000"
     },
     {
       "week": "WEEK 1",
@@ -881,7 +933,7 @@
       "pred": "Alabama (68%)",
       "prob": 0.68,
       "actual": "10 - 26",
-      "spread": -1.5,
+      "spread": -7.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 26,
@@ -894,7 +946,7 @@
       "pred": "Alabama (82%)",
       "prob": 0.82,
       "actual": "31 - 20",
-      "spread": -2.5,
+      "spread": -13.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 31,
@@ -907,7 +959,7 @@
       "pred": "Alabama (51%)",
       "prob": 0.51,
       "actual": "31 - 13",
-      "spread": 3.5,
+      "spread": 6.0,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 31,
@@ -939,6 +991,19 @@
       "scoreFav": 47,
       "scoreDog": 0,
       "brier": "0.000"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Alabama Crimson Tide vs Auburn Tigers",
+      "pred": "Alabama (87%)",
+      "prob": 0.87,
+      "actual": "23 - 30",
+      "spread": -15.5,
+      "ats": "Covered",
+      "isWin": false,
+      "scoreFav": 30,
+      "scoreDog": 23,
+      "brier": "0.757"
     },
     {
       "week": "WEEK 1",
@@ -998,7 +1063,7 @@
       "pred": "Oregon (89%)",
       "prob": 0.89,
       "actual": "15 - 17",
-      "spread": -12.5,
+      "spread": -10.0,
       "ats": "Covered",
       "isWin": false,
       "scoreFav": 17,
@@ -1011,7 +1076,7 @@
       "pred": "Oregon (85%)",
       "prob": 0.85,
       "actual": "17 - 14",
-      "spread": -21.5,
+      "spread": -6.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 17,
@@ -1056,6 +1121,19 @@
       "scoreFav": 45,
       "scoreDog": 7,
       "brier": "0.032"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Oregon Ducks vs Washington Huskies",
+      "pred": "Oregon (83%)",
+      "prob": 0.83,
+      "actual": "27 - 33",
+      "spread": -14.0,
+      "ats": "Covered",
+      "isWin": false,
+      "scoreFav": 33,
+      "scoreDog": 27,
+      "brier": "0.689"
     },
     {
       "week": "WEEK 1",
@@ -1128,7 +1206,7 @@
       "pred": "Penn State (67%)",
       "prob": 0.67,
       "actual": "23 - 31",
-      "spread": -1.5,
+      "spread": 1.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 31,
@@ -1186,6 +1264,19 @@
       "scoreFav": 25,
       "scoreDog": 24,
       "brier": "0.410"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Penn State Nittany Lions vs Maryland Terrapins",
+      "pred": "Penn State (24%)",
+      "prob": 0.24,
+      "actual": "27 - 26",
+      "spread": -7.0,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 27,
+      "scoreDog": 26,
+      "brier": "0.578"
     },
     {
       "week": "WEEK 1",
@@ -1284,7 +1375,7 @@
       "pred": "Notre Dame (52%)",
       "prob": 0.52,
       "actual": "31 - 24",
-      "spread": -6.5,
+      "spread": -7.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 31,
@@ -1310,12 +1401,25 @@
       "pred": "Notre Dame (98%)",
       "prob": 0.98,
       "actual": "24 - 3",
-      "spread": -17.5,
+      "spread": -20.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 24,
       "scoreDog": 3,
       "brier": "0.000"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Notre Dame Fighting Irish vs Syracuse Orange",
+      "pred": "Notre Dame (94%)",
+      "prob": 0.94,
+      "actual": "52 - 17",
+      "spread": -24.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 52,
+      "scoreDog": 17,
+      "brier": "0.004"
     },
     {
       "week": "WEEK 1",
@@ -1388,7 +1492,7 @@
       "pred": "LSU (86%)",
       "prob": 0.86,
       "actual": "34 - 35",
-      "spread": -10.0,
+      "spread": -9.5,
       "ats": "Covered",
       "isWin": false,
       "scoreFav": 35,
@@ -1427,12 +1531,25 @@
       "pred": "LSU (23%)",
       "prob": 0.23,
       "actual": "13 - 27",
-      "spread": -1.5,
+      "spread": -2.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 27,
       "scoreDog": 13,
       "brier": "0.053"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "LSU Tigers vs Arkansas Razorbacks",
+      "pred": "LSU (64%)",
+      "prob": 0.64,
+      "actual": "25 - 10",
+      "spread": -14.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 25,
+      "scoreDog": 10,
+      "brier": "0.130"
     },
     {
       "week": "WEEK 1",
@@ -1531,12 +1648,25 @@
       "pred": "Tennessee (90%)",
       "prob": 0.9,
       "actual": "22 - 7",
-      "spread": 8.5,
+      "spread": -1.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 22,
       "scoreDog": 7,
       "brier": "0.010"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Tennessee Volunteers vs Vanderbilt Commodores",
+      "pred": "Tennessee (76%)",
+      "prob": 0.76,
+      "actual": "26 - 12",
+      "spread": -13.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 26,
+      "scoreDog": 12,
+      "brier": "0.058"
     },
     {
       "week": "WEEK 1",
@@ -1609,7 +1739,7 @@
       "pred": "Indiana (71%)",
       "prob": 0.71,
       "actual": "20 - 17",
-      "spread": -8.5,
+      "spread": -9.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 20,
@@ -1635,7 +1765,7 @@
       "pred": "Indiana (78%)",
       "prob": 0.78,
       "actual": "27 - 13",
-      "spread": -10.0,
+      "spread": -9.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 27,
@@ -1654,6 +1784,19 @@
       "scoreFav": 27,
       "scoreDog": 24,
       "brier": "0.656"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Indiana Hoosiers vs Purdue Boilermakers",
+      "pred": "Indiana (86%)",
+      "prob": 0.86,
+      "actual": "41 - 14",
+      "spread": -22.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 41,
+      "scoreDog": 14,
+      "brier": "0.020"
     },
     {
       "week": "WEEK 1",
@@ -1726,7 +1869,7 @@
       "pred": "Miami (86%)",
       "prob": 0.86,
       "actual": "43 - 35",
-      "spread": -16.5,
+      "spread": -20.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 43,
@@ -1765,7 +1908,7 @@
       "pred": "Miami (74%)",
       "prob": 0.74,
       "actual": "36 - 25",
-      "spread": -21.0,
+      "spread": -14.0,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 36,
@@ -1778,12 +1921,25 @@
       "pred": "Miami (92%)",
       "prob": 0.92,
       "actual": "28 - 20",
-      "spread": -16.5,
+      "spread": -21.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 28,
       "scoreDog": 20,
       "brier": "0.006"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Miami Hurricanes vs Boston College Eagles",
+      "pred": "Miami (95%)",
+      "prob": 0.95,
+      "actual": "45 - 11",
+      "spread": -25.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 45,
+      "scoreDog": 11,
+      "brier": "0.003"
     },
     {
       "week": "WEEK 1",
@@ -1843,7 +1999,7 @@
       "pred": "Texas A&M (62%)",
       "prob": 0.62,
       "actual": "6 - 27",
-      "spread": 1.5,
+      "spread": 4.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 27,
@@ -1882,7 +2038,7 @@
       "pred": "Texas A&M (19%)",
       "prob": 0.19,
       "actual": "7 - 28",
-      "spread": 2.5,
+      "spread": 7.0,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 28,
@@ -1973,7 +2129,7 @@
       "pred": "Ole Miss (61%)",
       "prob": 0.61,
       "actual": "17 - 24",
-      "spread": 4.0,
+      "spread": 2.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 24,
@@ -1992,6 +2148,19 @@
       "scoreFav": 59,
       "scoreDog": 17,
       "brier": "0.000"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Ole Miss Rebels vs Mississippi State Bulldogs",
+      "pred": "Ole Miss (74%)",
+      "prob": 0.74,
+      "actual": "41 - 17",
+      "spread": -18.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 41,
+      "scoreDog": 17,
+      "brier": "0.068"
     },
     {
       "week": "WEEK 1",
@@ -2070,6 +2239,19 @@
       "scoreFav": 23,
       "scoreDog": 7,
       "brier": "0.608"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Oklahoma Sooners vs Missouri Tigers",
+      "pred": "Oklahoma (44%)",
+      "prob": 0.44,
+      "actual": "34 - 31",
+      "spread": 2.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 34,
+      "scoreDog": 31,
+      "brier": "0.314"
     },
     {
       "week": "WEEK 2",
@@ -2293,6 +2475,19 @@
       "brier": "0.058"
     },
     {
+      "week": "WEEK 13",
+      "matchup": "USC Trojans vs UCLA Bruins",
+      "pred": "USC (52%)",
+      "prob": 0.52,
+      "actual": "45 - 10",
+      "spread": -7.0,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 45,
+      "scoreDog": 10,
+      "brier": "0.230"
+    },
+    {
       "week": "WEEK 0",
       "matchup": "Florida State Seminoles vs New Mexico State Aggies",
       "pred": "Florida State (95%)",
@@ -2363,7 +2558,7 @@
       "pred": "Florida State (78%)",
       "prob": 0.78,
       "actual": "24 - 36",
-      "spread": 1.5,
+      "spread": -4.5,
       "ats": "Loss",
       "isWin": false,
       "scoreFav": 36,
@@ -2408,6 +2603,19 @@
       "scoreFav": 28,
       "scoreDog": 10,
       "brier": "0.194"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Florida State Seminoles vs Florida Gators",
+      "pred": "Florida State (14%)",
+      "prob": 0.14,
+      "actual": "10 - 26",
+      "spread": 6.0,
+      "ats": "Loss",
+      "isWin": false,
+      "scoreFav": 26,
+      "scoreDog": 10,
+      "brier": "0.020"
     },
     {
       "week": "WEEK 2",
@@ -2512,6 +2720,19 @@
       "scoreFav": 20,
       "scoreDog": 10,
       "brier": "0.941"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Clemson Tigers vs South Carolina Gamecocks",
+      "pred": "Clemson (12%)",
+      "prob": 0.12,
+      "actual": "21 - 17",
+      "spread": 5.5,
+      "ats": "Loss",
+      "isWin": true,
+      "scoreFav": 21,
+      "scoreDog": 17,
+      "brier": "0.774"
     },
     {
       "week": "WEEK 2",
@@ -2629,6 +2850,19 @@
       "scoreFav": 49,
       "scoreDog": 7,
       "brier": "0.137"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "SMU Mustangs vs Stanford Cardinal",
+      "pred": "SMU (51%)",
+      "prob": 0.51,
+      "actual": "34 - 35",
+      "spread": -7.5,
+      "ats": "Covered",
+      "isWin": false,
+      "scoreFav": 35,
+      "scoreDog": 34,
+      "brier": "0.260"
     },
     {
       "week": "WEEK 1",
@@ -2753,7 +2987,7 @@
       "pred": "Texas Tech (32%)",
       "prob": 0.32,
       "actual": "52 - 27",
-      "spread": -15.5,
+      "spread": 4.5,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 52,
@@ -2772,6 +3006,19 @@
       "scoreFav": 20,
       "scoreDog": 10,
       "brier": "0.221"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Texas Tech Red Raiders vs TCU Horned Frogs",
+      "pred": "Texas Tech (77%)",
+      "prob": 0.77,
+      "actual": "48 - 27",
+      "spread": -14.0,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 48,
+      "scoreDog": 27,
+      "brier": "0.053"
     },
     {
       "week": "WEEK 1",
@@ -2904,6 +3151,19 @@
       "brier": "0.137"
     },
     {
+      "week": "WEEK 13",
+      "matchup": "Utah Utes vs West Virginia Mountaineers",
+      "pred": "Utah (90%)",
+      "prob": 0.9,
+      "actual": "52 - 28",
+      "spread": -22.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 52,
+      "scoreDog": 28,
+      "brier": "0.010"
+    },
+    {
       "week": "WEEK 1",
       "matchup": "Iowa Hawkeyes vs Northern Illinois Huskies",
       "pred": "Iowa (91%)",
@@ -2948,7 +3208,7 @@
       "pred": "Iowa (36%)",
       "prob": 0.36,
       "actual": "41 - 24",
-      "spread": 1.5,
+      "spread": 3.0,
       "ats": "Covered",
       "isWin": true,
       "scoreFav": 41,
@@ -3019,6 +3279,19 @@
       "scoreFav": 34,
       "scoreDog": 17,
       "brier": "0.372"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Iowa Hawkeyes vs Nebraska Cornhuskers",
+      "pred": "Iowa (52%)",
+      "prob": 0.52,
+      "actual": "31 - 7",
+      "spread": -4.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 31,
+      "scoreDog": 7,
+      "brier": "0.230"
     },
     {
       "week": "WEEK 1",
@@ -3214,6 +3487,19 @@
       "scoreFav": 35,
       "scoreDog": 28,
       "brier": "0.230"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Arizona Wildcats vs Arizona State Sun Devils",
+      "pred": "Arizona (83%)",
+      "prob": 0.83,
+      "actual": "42 - 21",
+      "spread": -8.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 42,
+      "scoreDog": 21,
+      "brier": "0.029"
     },
     {
       "week": "WEEK 1",
@@ -3424,6 +3710,19 @@
       "brier": "0.144"
     },
     {
+      "week": "WEEK 13",
+      "matchup": "Houston Cougars vs Baylor Bears",
+      "pred": "Houston (49%)",
+      "prob": 0.49,
+      "actual": "30 - 27",
+      "spread": -4.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 30,
+      "scoreDog": 27,
+      "brier": "0.260"
+    },
+    {
       "week": "WEEK 2",
       "matchup": "Louisville Cardinals vs Villanova Wildcats",
       "pred": "Louisville (61%)",
@@ -3528,6 +3827,19 @@
       "brier": "0.185"
     },
     {
+      "week": "WEEK 13",
+      "matchup": "Louisville Cardinals vs Kentucky Wildcats",
+      "pred": "Louisville (59%)",
+      "prob": 0.59,
+      "actual": "21 - 24",
+      "spread": -3.0,
+      "ats": "Loss",
+      "isWin": false,
+      "scoreFav": 24,
+      "scoreDog": 21,
+      "brier": "0.348"
+    },
+    {
       "week": "WEEK 1",
       "matchup": "Colorado Buffaloes vs Georgia Tech Yellow Jackets",
       "pred": "Colorado (78%)",
@@ -3630,6 +3942,19 @@
       "scoreFav": 35,
       "scoreDog": 28,
       "brier": "0.022"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Colorado Buffaloes vs UCF Knights",
+      "pred": "Colorado (16%)",
+      "prob": 0.16,
+      "actual": "47 - 28",
+      "spread": -2.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 47,
+      "scoreDog": 28,
+      "brier": "0.706"
     },
     {
       "week": "WEEK 1",
@@ -4007,6 +4332,19 @@
       "scoreFav": 50,
       "scoreDog": 29,
       "brier": "0.005"
+    },
+    {
+      "week": "WEEK 13",
+      "matchup": "Wake Forest Demon Deacons vs Duke Blue Devils",
+      "pred": "Wake Forest (79%)",
+      "prob": 0.79,
+      "actual": "31 - 7",
+      "spread": -14.5,
+      "ats": "Covered",
+      "isWin": true,
+      "scoreFav": 31,
+      "scoreDog": 7,
+      "brier": "0.044"
     }
   ],
   "retrainingHistory": [
@@ -20257,6 +20595,289 @@
       },
       "unplayedGamesRecalculated": 33,
       "blowoutGamesCalibrated": 1
+    },
+    {
+      "timestamp": "2026-11-29T16:52:06.455254+00:00",
+      "gamesEvaluated": 782,
+      "modelMae": 13.57,
+      "vegasMae": 11.71,
+      "modelBeatVegasPct": 39.9,
+      "ratingShifts": {
+        "byu": {
+          "old": 10.1,
+          "new": 12.1,
+          "delta": 2.0,
+          "offense": 30.7,
+          "defense": 19.2,
+          "specialTeams": 0.6
+        },
+        "texas": {
+          "old": 21.0,
+          "new": 16.3,
+          "delta": -4.7,
+          "offense": 33.0,
+          "defense": 17.3,
+          "specialTeams": 0.6
+        },
+        "michigan": {
+          "old": -2.3,
+          "new": -13.2,
+          "delta": -10.9,
+          "offense": 13.7,
+          "defense": 26.3,
+          "specialTeams": -0.6
+        },
+        "ohiostate": {
+          "old": 9.3,
+          "new": 9.3,
+          "delta": 0.0,
+          "offense": 30.3,
+          "defense": 21.1,
+          "specialTeams": 0.1
+        },
+        "georgia": {
+          "old": 30.5,
+          "new": 21.2,
+          "delta": -9.3,
+          "offense": 35.4,
+          "defense": 14.5,
+          "specialTeams": 0.3
+        },
+        "alabama": {
+          "old": 23.6,
+          "new": 11.6,
+          "delta": -12.0,
+          "offense": 31.7,
+          "defense": 20.6,
+          "specialTeams": 0.5
+        },
+        "oregon": {
+          "old": 10.2,
+          "new": 3.8,
+          "delta": -6.4,
+          "offense": 27.4,
+          "defense": 23.9,
+          "specialTeams": 0.3
+        },
+        "pennstate": {
+          "old": -8.0,
+          "new": -13.2,
+          "delta": -5.2,
+          "offense": 20.1,
+          "defense": 33.1,
+          "specialTeams": -0.2
+        },
+        "notredame": {
+          "old": 20.5,
+          "new": 20.0,
+          "delta": -0.5,
+          "offense": 35.3,
+          "defense": 15.9,
+          "specialTeams": 0.6
+        },
+        "lsu": {
+          "old": 6.4,
+          "new": 3.7,
+          "delta": -2.7,
+          "offense": 27.2,
+          "defense": 23.0,
+          "specialTeams": -0.5
+        },
+        "tennessee": {
+          "old": 18.6,
+          "new": 13.1,
+          "delta": -5.5,
+          "offense": 29.4,
+          "defense": 16.9,
+          "specialTeams": 0.6
+        },
+        "indiana": {
+          "old": 11.0,
+          "new": 9.3,
+          "delta": -1.7,
+          "offense": 28.3,
+          "defense": 18.8,
+          "specialTeams": -0.2
+        },
+        "miami": {
+          "old": 19.1,
+          "new": 18.9,
+          "delta": -0.2,
+          "offense": 39.0,
+          "defense": 20.6,
+          "specialTeams": 0.5
+        },
+        "texasam": {
+          "old": -5.6,
+          "new": -15.3,
+          "delta": -9.7,
+          "offense": 13.4,
+          "defense": 29.2,
+          "specialTeams": 0.5
+        },
+        "olemiss": {
+          "old": 10.2,
+          "new": 2.9,
+          "delta": -7.3,
+          "offense": 31.3,
+          "defense": 29.1,
+          "specialTeams": 0.7
+        },
+        "oklahoma": {
+          "old": 8.6,
+          "new": 1.5,
+          "delta": -7.1,
+          "offense": 22.6,
+          "defense": 21.5,
+          "specialTeams": 0.4
+        },
+        "boisestate": {
+          "old": -4.0,
+          "new": 1.7,
+          "delta": 5.7,
+          "offense": 31.4,
+          "defense": 30.1,
+          "specialTeams": 0.4
+        },
+        "usc": {
+          "old": 7.0,
+          "new": 5.6,
+          "delta": -1.4,
+          "offense": 30.4,
+          "defense": 24.6,
+          "specialTeams": -0.2
+        },
+        "floridastate": {
+          "old": -7.7,
+          "new": -11.6,
+          "delta": -3.9,
+          "offense": 23.5,
+          "defense": 35.5,
+          "specialTeams": 0.4
+        },
+        "clemson": {
+          "old": -6.3,
+          "new": -9.6,
+          "delta": -3.3,
+          "offense": 16.2,
+          "defense": 26.4,
+          "specialTeams": 0.6
+        },
+        "smu": {
+          "old": -2.8,
+          "new": -8.4,
+          "delta": -5.6,
+          "offense": 23.1,
+          "defense": 31.4,
+          "specialTeams": -0.1
+        },
+        "texastech": {
+          "old": 12.1,
+          "new": 13.7,
+          "delta": 1.6,
+          "offense": 36.2,
+          "defense": 23.1,
+          "specialTeams": 0.6
+        },
+        "utah": {
+          "old": 13.4,
+          "new": 14.4,
+          "delta": 1.0,
+          "offense": 34.5,
+          "defense": 20.1,
+          "specialTeams": 0.0
+        },
+        "iowa": {
+          "old": 6.8,
+          "new": 12.3,
+          "delta": 5.5,
+          "offense": 28.8,
+          "defense": 16.8,
+          "specialTeams": 0.3
+        },
+        "missouri": {
+          "old": 8.9,
+          "new": 1.0,
+          "delta": -7.9,
+          "offense": 27.6,
+          "defense": 26.3,
+          "specialTeams": -0.3
+        },
+        "arizona": {
+          "old": 2.9,
+          "new": 3.2,
+          "delta": 0.3,
+          "offense": 30.7,
+          "defense": 27.5,
+          "specialTeams": 0.0
+        },
+        "washington": {
+          "old": 0.1,
+          "new": -1.3,
+          "delta": -1.4,
+          "offense": 25.8,
+          "defense": 27.3,
+          "specialTeams": 0.2
+        },
+        "houston": {
+          "old": -1.8,
+          "new": 4.0,
+          "delta": 5.8,
+          "offense": 29.1,
+          "defense": 25.5,
+          "specialTeams": 0.4
+        },
+        "louisville": {
+          "old": 11.4,
+          "new": 5.6,
+          "delta": -5.8,
+          "offense": 30.8,
+          "defense": 24.9,
+          "specialTeams": -0.3
+        },
+        "colorado": {
+          "old": -18.8,
+          "new": -19.3,
+          "delta": -0.5,
+          "offense": 17.3,
+          "defense": 36.0,
+          "specialTeams": -0.6
+        },
+        "arizonastate": {
+          "old": -11.5,
+          "new": -11.8,
+          "delta": -0.3,
+          "offense": 20.5,
+          "defense": 32.2,
+          "specialTeams": -0.1
+        },
+        "ucla": {
+          "old": 3.0,
+          "new": -1.0,
+          "delta": -4.0,
+          "offense": 21.8,
+          "defense": 22.8,
+          "specialTeams": 0.0
+        },
+        "kentucky": {
+          "old": 0.2,
+          "new": -4.2,
+          "delta": -4.4,
+          "offense": 24.8,
+          "defense": 28.6,
+          "specialTeams": -0.4
+        },
+        "wakeforest": {
+          "old": 14.4,
+          "new": 17.6,
+          "delta": 3.2,
+          "offense": 34.0,
+          "defense": 17.0,
+          "specialTeams": 0.6
+        }
+      },
+      "unplayedGamesRecalculated": 0,
+      "blowoutGamesCalibrated": 0
     }
   ]
 }

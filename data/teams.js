@@ -546,7 +546,7 @@ const TEAMS_DATABASE = {
     "stadium": "LaVell Edwards Stadium",
     "stadiumCapacity": "63,470",
     "stadiumCity": "Provo, UT",
-    "baseSpRating": 10.1,
+    "baseSpRating": 12.1,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
     "colors": {
       "primary": "#002E5D",
@@ -847,8 +847,8 @@ const TEAMS_DATABASE = {
         "location": "Provo, UT",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -14.5,
-        "overUnder": 50.5,
+        "vegasSpread": -11.5,
+        "overUnder": 46.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 98,
         "projScoreUt": 39,
@@ -927,8 +927,8 @@ const TEAMS_DATABASE = {
         "location": "Provo, UT",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": 10,
-        "overUnder": 54.5,
+        "vegasSpread": 10.5,
+        "overUnder": 47.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 26,
         "projScoreUt": 20,
@@ -1167,8 +1167,8 @@ const TEAMS_DATABASE = {
         "location": "Salt Lake City, UT",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 3,
-        "overUnder": 51.5,
+        "vegasSpread": 4,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 40,
         "projScoreUt": 22,
@@ -1461,7 +1461,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 42,
+        "actualScoreUt": 42,
+        "finalOppScore": 10,
+        "actualScoreOpp": 10,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 15.8,
@@ -1485,9 +1491,9 @@ const TEAMS_DATABASE = {
         92
       ]
     },
-    "offenseRating": 29.7,
-    "defenseRating": 19.9,
-    "specialTeamsRating": 0.3
+    "offenseRating": 30.7,
+    "defenseRating": 19.2,
+    "specialTeamsRating": 0.6
   },
   "texas": {
     "id": "texas",
@@ -1517,7 +1523,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0E121C",
       "bgBase": "#07090E"
     },
-    "baseSpRating": 21.0,
+    "baseSpRating": 16.3,
     "playoffContenderRank": 5,
     "sliderLabels": {
       "qb": "Arch Manning & Cam Coleman Passing Attack",
@@ -1810,8 +1816,8 @@ const TEAMS_DATABASE = {
         "location": "Dallas, TX",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -9.5,
-        "overUnder": 41.5,
+        "vegasSpread": -7.5,
+        "overUnder": 40.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 87,
         "projScoreUt": 29,
@@ -2211,8 +2217,8 @@ const TEAMS_DATABASE = {
         "location": "Baton Rouge, LA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -2.5,
-        "overUnder": 54.5,
+        "vegasSpread": 5.5,
+        "overUnder": 47.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 57,
         "projScoreUt": 25,
@@ -2425,7 +2431,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 16,
+        "actualScoreUt": 16,
+        "finalOppScore": 6,
+        "actualScoreOpp": 6,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
@@ -2451,9 +2463,9 @@ const TEAMS_DATABASE = {
         56
       ]
     },
-    "offenseRating": 35.3,
-    "defenseRating": 14.7,
-    "specialTeamsRating": 0.4
+    "offenseRating": 33.0,
+    "defenseRating": 17.3,
+    "specialTeamsRating": 0.6
   },
   "michigan": {
     "id": "michigan",
@@ -2482,8 +2494,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0B172A",
       "bgBase": "#050D1A"
     },
-    "baseSpRating": -2.3,
-    "playoffContenderRank": 27,
+    "baseSpRating": -13.2,
+    "playoffContenderRank": 31,
     "sliderLabels": {
       "qb": "Bryce Underwood Execution",
       "ground": "Jordan Marshall & Taylor Tatum Ground Attack",
@@ -2855,8 +2867,8 @@ const TEAMS_DATABASE = {
         "location": "Ann Arbor, MI",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -6.5,
-        "overUnder": 51.5,
+        "vegasSpread": -6,
+        "overUnder": 43.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 66,
         "projScoreUt": 25,
@@ -2935,8 +2947,8 @@ const TEAMS_DATABASE = {
         "location": "Ann Arbor, MI",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 6,
-        "overUnder": 52.5,
+        "vegasSpread": 7.5,
+        "overUnder": 43.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 36,
         "projScoreUt": 19,
@@ -3095,8 +3107,8 @@ const TEAMS_DATABASE = {
         "location": "Ann Arbor, MI",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -16.5,
-        "overUnder": 50.5,
+        "vegasSpread": -14,
+        "overUnder": 39.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 70,
         "projScoreUt": 23,
@@ -3175,8 +3187,8 @@ const TEAMS_DATABASE = {
         "location": "Eugene, OR",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 13.5,
-        "overUnder": 53.5,
+        "vegasSpread": 10,
+        "overUnder": 39.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 13,
         "projScoreUt": 11,
@@ -3389,7 +3401,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.15,
           "underAlert": false,
           "summary": "-1.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 0,
+        "actualScoreUt": 0,
+        "finalOppScore": 45,
+        "actualScoreOpp": 45,
+        "finalWin": false
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/130.png",
@@ -3416,9 +3434,9 @@ const TEAMS_DATABASE = {
         21
       ]
     },
-    "offenseRating": 21.2,
-    "defenseRating": 23.0,
-    "specialTeamsRating": -0.5
+    "offenseRating": 13.7,
+    "defenseRating": 26.3,
+    "specialTeamsRating": -0.6
   },
   "ohiostate": {
     "id": "ohiostate",
@@ -3900,8 +3918,8 @@ const TEAMS_DATABASE = {
         "location": "Bloomington, IN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
-        "overUnder": 48.5,
+        "vegasSpread": -3,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 78,
         "projScoreUt": 30,
@@ -3980,8 +3998,8 @@ const TEAMS_DATABASE = {
         "location": "Los Angeles, CA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -7.5,
-        "overUnder": 54.5,
+        "vegasSpread": -6.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 86,
         "projScoreUt": 36,
@@ -4060,8 +4078,8 @@ const TEAMS_DATABASE = {
         "location": "Columbus, OH",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -6,
-        "overUnder": 52.5,
+        "vegasSpread": -7.5,
+        "overUnder": 44.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 79,
         "projScoreUt": 27,
@@ -4354,7 +4372,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.15,
           "underAlert": false,
           "summary": "-1.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 45,
+        "actualScoreUt": 45,
+        "finalOppScore": 0,
+        "actualScoreOpp": 0,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
@@ -4381,8 +4405,8 @@ const TEAMS_DATABASE = {
         79
       ]
     },
-    "offenseRating": 30.0,
-    "defenseRating": 20.8,
+    "offenseRating": 30.3,
+    "defenseRating": 21.1,
     "specialTeamsRating": 0.1,
     "qbStatus": {
       "starterOut": "Julian Sayin",
@@ -4419,7 +4443,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#170C0F",
       "bgBase": "#0A0507"
     },
-    "baseSpRating": 30.5,
+    "baseSpRating": 21.2,
     "playoffContenderRank": 1,
     "sliderLabels": {
       "qb": "Gunner Stockton Execution",
@@ -4792,8 +4816,8 @@ const TEAMS_DATABASE = {
         "location": "Tuscaloosa, AL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -2.5,
-        "overUnder": 56.5,
+        "vegasSpread": 2.5,
+        "overUnder": 51.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 63,
         "projScoreUt": 31,
@@ -4872,8 +4896,8 @@ const TEAMS_DATABASE = {
         "location": "Athens, GA",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -16.5,
-        "overUnder": 54.5,
+        "vegasSpread": -19.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 97,
         "projScoreUt": 32,
@@ -4952,8 +4976,8 @@ const TEAMS_DATABASE = {
         "location": "Atlanta, GA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -12.5,
-        "overUnder": 53.5,
+        "vegasSpread": -11.5,
+        "overUnder": 56.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 83,
         "projScoreUt": 30,
@@ -5326,7 +5350,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-1.4 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 63,
+        "actualScoreUt": 63,
+        "finalOppScore": 0,
+        "actualScoreOpp": 0,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
@@ -5353,9 +5383,9 @@ const TEAMS_DATABASE = {
         98
       ]
     },
-    "offenseRating": 40.6,
-    "defenseRating": 10.7,
-    "specialTeamsRating": 0.6
+    "offenseRating": 35.4,
+    "defenseRating": 14.5,
+    "specialTeamsRating": 0.3
   },
   "alabama": {
     "id": "alabama",
@@ -5384,7 +5414,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#180B0E",
       "bgBase": "#0C0507"
     },
-    "baseSpRating": 23.6,
+    "baseSpRating": 11.6,
     "playoffContenderRank": 6,
     "sliderLabels": {
       "qb": "Keelon Russell Air Attack",
@@ -5757,8 +5787,8 @@ const TEAMS_DATABASE = {
         "location": "Tuscaloosa, AL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 2.5,
-        "overUnder": 56.5,
+        "vegasSpread": -2.5,
+        "overUnder": 51.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 37,
         "projScoreUt": 26,
@@ -5837,8 +5867,8 @@ const TEAMS_DATABASE = {
         "location": "Knoxville, TN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
-        "overUnder": 56.5,
+        "vegasSpread": -7.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 68,
         "projScoreUt": 32,
@@ -5918,8 +5948,8 @@ const TEAMS_DATABASE = {
         "location": "Tuscaloosa, AL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -2.5,
-        "overUnder": 54.5,
+        "vegasSpread": -13.5,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 82,
         "projScoreUt": 31,
@@ -5998,7 +6028,7 @@ const TEAMS_DATABASE = {
         "location": "Baton Rouge, LA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 3.5,
+        "vegasSpread": 6,
         "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 51,
@@ -6292,7 +6322,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 23,
+        "actualScoreUt": 23,
+        "finalOppScore": 30,
+        "actualScoreOpp": 30,
+        "finalWin": false
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
@@ -6319,9 +6355,9 @@ const TEAMS_DATABASE = {
         96
       ]
     },
-    "offenseRating": 37.4,
-    "defenseRating": 13.4,
-    "specialTeamsRating": -0.4
+    "offenseRating": 31.7,
+    "defenseRating": 20.6,
+    "specialTeamsRating": 0.5
   },
   "oregon": {
     "id": "oregon",
@@ -6350,7 +6386,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0B1A12",
       "bgBase": "#050F0A"
     },
-    "baseSpRating": 10.2,
+    "baseSpRating": 3.8,
     "playoffContenderRank": 14,
     "sliderLabels": {
       "qb": "Dylan Raiola Passing Attack (Moore Out)",
@@ -6643,8 +6679,8 @@ const TEAMS_DATABASE = {
         "location": "Eugene, OR",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -12.5,
-        "overUnder": 60.5,
+        "vegasSpread": -10,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 89,
         "projScoreUt": 35,
@@ -6723,8 +6759,8 @@ const TEAMS_DATABASE = {
         "location": "Eugene, OR",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -21.5,
-        "overUnder": 51.5,
+        "vegasSpread": -6.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 85,
         "projScoreUt": 34,
@@ -6963,8 +6999,8 @@ const TEAMS_DATABASE = {
         "location": "Columbus, OH",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 6,
-        "overUnder": 52.5,
+        "vegasSpread": 7.5,
+        "overUnder": 44.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 21,
         "projScoreUt": 16,
@@ -7043,8 +7079,8 @@ const TEAMS_DATABASE = {
         "location": "Eugene, OR",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -13.5,
-        "overUnder": 53.5,
+        "vegasSpread": -10,
+        "overUnder": 39.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 87,
         "projScoreUt": 24,
@@ -7257,7 +7293,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 27,
+        "actualScoreUt": 27,
+        "finalOppScore": 33,
+        "actualScoreOpp": 33,
+        "finalWin": false
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
@@ -7284,8 +7326,8 @@ const TEAMS_DATABASE = {
         81
       ]
     },
-    "offenseRating": 30.8,
-    "defenseRating": 20.9,
+    "offenseRating": 27.4,
+    "defenseRating": 23.9,
     "specialTeamsRating": 0.3,
     "qbStatus": {
       "starterOut": "Dante Moore",
@@ -7322,7 +7364,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0C1626",
       "bgBase": "#050B14"
     },
-    "baseSpRating": -8.0,
+    "baseSpRating": -13.2,
     "playoffContenderRank": 32,
     "sliderLabels": {
       "qb": "Rocco Becht Air Attack",
@@ -7695,8 +7737,8 @@ const TEAMS_DATABASE = {
         "location": "University Park, PA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
-        "overUnder": 58.5,
+        "vegasSpread": 1.5,
+        "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 67,
         "projScoreUt": 30,
@@ -7775,8 +7817,8 @@ const TEAMS_DATABASE = {
         "location": "Ann Arbor, MI",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 6.5,
-        "overUnder": 51.5,
+        "vegasSpread": 6,
+        "overUnder": 43.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 34,
         "projScoreUt": 19,
@@ -8228,7 +8270,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 27,
+        "actualScoreUt": 27,
+        "finalOppScore": 26,
+        "actualScoreOpp": 26,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
@@ -8255,9 +8303,9 @@ const TEAMS_DATABASE = {
         84
       ]
     },
-    "offenseRating": 23.6,
-    "defenseRating": 32.2,
-    "specialTeamsRating": 0.6
+    "offenseRating": 20.1,
+    "defenseRating": 33.1,
+    "specialTeamsRating": -0.2
   },
   "notredame": {
     "id": "notredame",
@@ -8286,7 +8334,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0E1724",
       "bgBase": "#060B12"
     },
-    "baseSpRating": 20.5,
+    "baseSpRating": 20.0,
     "playoffContenderRank": 3,
     "sliderLabels": {
       "qb": "CJ Carr Execution",
@@ -8740,8 +8788,8 @@ const TEAMS_DATABASE = {
         "location": "Provo, UT",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": -10,
-        "overUnder": 54.5,
+        "vegasSpread": -10.5,
+        "overUnder": 47.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 74,
         "projScoreUt": 30,
@@ -8900,7 +8948,7 @@ const TEAMS_DATABASE = {
         "location": "Notre Dame, IN",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": -6.5,
+        "vegasSpread": -7.5,
         "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 52,
@@ -9060,8 +9108,8 @@ const TEAMS_DATABASE = {
         "location": "Notre Dame, IN",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": -17.5,
-        "overUnder": 56.5,
+        "vegasSpread": -20.5,
+        "overUnder": 55.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 98,
         "projScoreUt": 40,
@@ -9193,7 +9241,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Controlled Conditions"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 52,
+        "actualScoreUt": 52,
+        "finalOppScore": 17,
+        "actualScoreOpp": 17,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/87.png",
@@ -9220,9 +9274,9 @@ const TEAMS_DATABASE = {
         92
       ]
     },
-    "offenseRating": 36.1,
+    "offenseRating": 35.3,
     "defenseRating": 15.9,
-    "specialTeamsRating": 0.3
+    "specialTeamsRating": 0.6
   },
   "lsu": {
     "id": "lsu",
@@ -9251,7 +9305,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#191124",
       "bgBase": "#0E0914"
     },
-    "baseSpRating": 6.4,
+    "baseSpRating": 3.7,
     "playoffContenderRank": 26,
     "sliderLabels": {
       "qb": "Sam Leavitt Execution",
@@ -9624,7 +9678,7 @@ const TEAMS_DATABASE = {
         "location": "Lexington, KY",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -10,
+        "vegasSpread": -9.5,
         "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 86,
@@ -9864,7 +9918,7 @@ const TEAMS_DATABASE = {
         "location": "Baton Rouge, LA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -3.5,
+        "vegasSpread": -6,
         "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 49,
@@ -9944,8 +9998,8 @@ const TEAMS_DATABASE = {
         "location": "Baton Rouge, LA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 2.5,
-        "overUnder": 54.5,
+        "vegasSpread": -5.5,
+        "overUnder": 47.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 43,
         "projScoreUt": 22,
@@ -10024,8 +10078,8 @@ const TEAMS_DATABASE = {
         "location": "Knoxville, TN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
-        "overUnder": 57.5,
+        "vegasSpread": -2.5,
+        "overUnder": 45.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 23,
         "projScoreUt": 18,
@@ -10157,7 +10211,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 25,
+        "actualScoreUt": 25,
+        "finalOppScore": 10,
+        "actualScoreOpp": 10,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
@@ -10184,9 +10244,9 @@ const TEAMS_DATABASE = {
         93
       ]
     },
-    "offenseRating": 26.6,
-    "defenseRating": 20.4,
-    "specialTeamsRating": 0.2
+    "offenseRating": 27.2,
+    "defenseRating": 23.0,
+    "specialTeamsRating": -0.5
   },
   "tennessee": {
     "id": "tennessee",
@@ -10215,7 +10275,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#1A1007",
       "bgBase": "#0D0803"
     },
-    "baseSpRating": 18.6,
+    "baseSpRating": 13.1,
     "playoffContenderRank": 7,
     "sliderLabels": {
       "qb": "Faizon Brandon Pinpoint Air Attack",
@@ -10668,8 +10728,8 @@ const TEAMS_DATABASE = {
         "location": "Knoxville, TN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
-        "overUnder": 56.5,
+        "vegasSpread": 7.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 32,
         "projScoreUt": 25,
@@ -10909,8 +10969,8 @@ const TEAMS_DATABASE = {
         "location": "College Station, TX",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 8.5,
-        "overUnder": 55.5,
+        "vegasSpread": -1.5,
+        "overUnder": 44.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 90,
         "projScoreUt": 29,
@@ -10989,8 +11049,8 @@ const TEAMS_DATABASE = {
         "location": "Knoxville, TN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
-        "overUnder": 57.5,
+        "vegasSpread": 2.5,
+        "overUnder": 45.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 77,
         "projScoreUt": 28,
@@ -11122,7 +11182,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-1.4 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 26,
+        "actualScoreUt": 26,
+        "finalOppScore": 12,
+        "actualScoreOpp": 12,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
@@ -11149,9 +11215,9 @@ const TEAMS_DATABASE = {
         89
       ]
     },
-    "offenseRating": 35.2,
-    "defenseRating": 17.0,
-    "specialTeamsRating": 0.4
+    "offenseRating": 29.4,
+    "defenseRating": 16.9,
+    "specialTeamsRating": 0.6
   },
   "indiana": {
     "id": "indiana",
@@ -11180,7 +11246,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#1A0A0A",
       "bgBase": "#0D0505"
     },
-    "baseSpRating": 11.0,
+    "baseSpRating": 9.3,
     "playoffContenderRank": 12,
     "sliderLabels": {
       "qb": "Josh Hoover Execution",
@@ -11553,8 +11619,8 @@ const TEAMS_DATABASE = {
         "location": "Lincoln, NE",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -8.5,
-        "overUnder": 50.5,
+        "vegasSpread": -9.5,
+        "overUnder": 48.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 71,
         "projScoreUt": 32,
@@ -11633,8 +11699,8 @@ const TEAMS_DATABASE = {
         "location": "Bloomington, IN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
-        "overUnder": 48.5,
+        "vegasSpread": 3,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 22,
         "projScoreUt": 19,
@@ -11713,8 +11779,8 @@ const TEAMS_DATABASE = {
         "location": "Ann Arbor, MI",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -6,
-        "overUnder": 52.5,
+        "vegasSpread": -7.5,
+        "overUnder": 43.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 64,
         "projScoreUt": 24,
@@ -11873,8 +11939,8 @@ const TEAMS_DATABASE = {
         "location": "Bloomington, IN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -10,
-        "overUnder": 58.5,
+        "vegasSpread": -9.5,
+        "overUnder": 51.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 78,
         "projScoreUt": 31,
@@ -12086,7 +12152,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.15,
           "underAlert": false,
           "summary": "-1.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 41,
+        "actualScoreUt": 41,
+        "finalOppScore": 14,
+        "actualScoreOpp": 14,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
@@ -12113,9 +12185,9 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 28.9,
-    "defenseRating": 18.4,
-    "specialTeamsRating": 0.5
+    "offenseRating": 28.3,
+    "defenseRating": 18.8,
+    "specialTeamsRating": -0.2
   },
   "miami": {
     "id": "miami",
@@ -12144,7 +12216,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0B1710",
       "bgBase": "#050F0A"
     },
-    "baseSpRating": 19.1,
+    "baseSpRating": 18.9,
     "playoffContenderRank": 4,
     "sliderLabels": {
       "qb": "Darian Mensah Accurate Air Attack",
@@ -12517,8 +12589,8 @@ const TEAMS_DATABASE = {
         "location": "Miami Gardens, FL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -16.5,
-        "overUnder": 53.5,
+        "vegasSpread": -20.5,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 86,
         "projScoreUt": 35,
@@ -12758,7 +12830,7 @@ const TEAMS_DATABASE = {
         "location": "Notre Dame, IN",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": 6.5,
+        "vegasSpread": 7.5,
         "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 48,
@@ -12838,7 +12910,7 @@ const TEAMS_DATABASE = {
         "location": "Miami Gardens, FL",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -21,
+        "vegasSpread": -14,
         "overUnder": 55.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 74,
@@ -12918,8 +12990,8 @@ const TEAMS_DATABASE = {
         "location": "Miami Gardens, FL",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -16.5,
-        "overUnder": 56.5,
+        "vegasSpread": -21.5,
+        "overUnder": 62.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 92,
         "projScoreUt": 41,
@@ -13051,7 +13123,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 45,
+        "actualScoreUt": 45,
+        "finalOppScore": 11,
+        "actualScoreOpp": 11,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
@@ -13078,9 +13156,9 @@ const TEAMS_DATABASE = {
         96
       ]
     },
-    "offenseRating": 36.6,
-    "defenseRating": 17.8,
-    "specialTeamsRating": 0.3
+    "offenseRating": 39.0,
+    "defenseRating": 20.6,
+    "specialTeamsRating": 0.5
   },
   "texasam": {
     "id": "texasam",
@@ -13109,8 +13187,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#140707",
       "bgBase": "#0A0404"
     },
-    "baseSpRating": -5.6,
-    "playoffContenderRank": 29,
+    "baseSpRating": -15.3,
+    "playoffContenderRank": 33,
     "sliderLabels": {
       "qb": "Marcel Reed Dual-Threat Attack",
       "ground": "Rueben Owens II & Tiger Riden Ground Attack",
@@ -13482,7 +13560,7 @@ const TEAMS_DATABASE = {
         "location": "Columbia, MO",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
+        "vegasSpread": 4.5,
         "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 62,
@@ -13642,8 +13720,8 @@ const TEAMS_DATABASE = {
         "location": "Tuscaloosa, AL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 2.5,
-        "overUnder": 54.5,
+        "vegasSpread": 13.5,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 18,
         "projScoreUt": 18,
@@ -13802,8 +13880,8 @@ const TEAMS_DATABASE = {
         "location": "College Station, TX",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -8.5,
-        "overUnder": 55.5,
+        "vegasSpread": 1.5,
+        "overUnder": 44.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 10,
         "projScoreUt": 12,
@@ -13882,8 +13960,8 @@ const TEAMS_DATABASE = {
         "location": "Norman, OK",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 2.5,
-        "overUnder": 51.5,
+        "vegasSpread": 7,
+        "overUnder": 36.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 19,
         "projScoreUt": 12,
@@ -14017,7 +14095,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 6,
+        "actualScoreUt": 6,
+        "finalOppScore": 16,
+        "actualScoreOpp": 16,
+        "finalWin": false
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
@@ -14044,9 +14128,9 @@ const TEAMS_DATABASE = {
         44
       ]
     },
-    "offenseRating": 20.9,
-    "defenseRating": 26.2,
-    "specialTeamsRating": -0.3
+    "offenseRating": 13.4,
+    "defenseRating": 29.2,
+    "specialTeamsRating": 0.5
   },
   "olemiss": {
     "id": "olemiss",
@@ -14075,7 +14159,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#140A0D",
       "bgBase": "#0A0507"
     },
-    "baseSpRating": 10.2,
+    "baseSpRating": 2.9,
     "playoffContenderRank": 21,
     "sliderLabels": {
       "qb": "Trinidad Chambliss Explosive Air Raid",
@@ -14528,7 +14612,7 @@ const TEAMS_DATABASE = {
         "location": "Austin, TX",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 8.5,
+        "vegasSpread": 3,
         "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 46,
@@ -14688,8 +14772,8 @@ const TEAMS_DATABASE = {
         "location": "Oxford, MS",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 4.5,
-        "overUnder": 55.5,
+        "vegasSpread": 3.5,
+        "overUnder": 56.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 36,
         "projScoreUt": 26,
@@ -14768,8 +14852,8 @@ const TEAMS_DATABASE = {
         "location": "Norman, OK",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 4,
-        "overUnder": 53.5,
+        "vegasSpread": 2.5,
+        "overUnder": 48.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 61,
         "projScoreUt": 30,
@@ -14982,7 +15066,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 41,
+        "actualScoreUt": 41,
+        "finalOppScore": 17,
+        "actualScoreOpp": 17,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
@@ -15009,8 +15099,8 @@ const TEAMS_DATABASE = {
         96
       ]
     },
-    "offenseRating": 34.4,
-    "defenseRating": 24.9,
+    "offenseRating": 31.3,
+    "defenseRating": 29.1,
     "specialTeamsRating": 0.7
   },
   "oklahoma": {
@@ -15040,7 +15130,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#140A0A",
       "bgBase": "#0A0505"
     },
-    "baseSpRating": 8.6,
+    "baseSpRating": 1.5,
     "playoffContenderRank": 19,
     "sliderLabels": {
       "qb": "John Mateer Dual-Threat Execution",
@@ -15333,8 +15423,8 @@ const TEAMS_DATABASE = {
         "location": "Dallas, TX",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 9.5,
-        "overUnder": 41.5,
+        "vegasSpread": 7.5,
+        "overUnder": 40.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 13,
         "projScoreUt": 14,
@@ -15814,8 +15904,8 @@ const TEAMS_DATABASE = {
         "location": "Norman, OK",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -2.5,
-        "overUnder": 51.5,
+        "vegasSpread": -7,
+        "overUnder": 36.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 81,
         "projScoreUt": 22,
@@ -15948,7 +16038,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 34,
+        "actualScoreUt": 34,
+        "finalOppScore": 31,
+        "actualScoreOpp": 31,
+        "finalWin": true
       }
     ],
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
@@ -15975,8 +16071,8 @@ const TEAMS_DATABASE = {
         51
       ]
     },
-    "offenseRating": 27.9,
-    "defenseRating": 19.7,
+    "offenseRating": 22.6,
+    "defenseRating": 21.5,
     "specialTeamsRating": 0.4
   },
   "boisestate": {
@@ -16013,7 +16109,7 @@ const TEAMS_DATABASE = {
       "turnover": "Blue Turf Turnover Luck",
       "crowd": "Albertsons Stadium Blue Turf Roar"
     },
-    "baseSpRating": -4.0,
+    "baseSpRating": 1.7,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
     "badgeText": "BSU",
     "schedule": [
@@ -16864,9 +16960,9 @@ const TEAMS_DATABASE = {
         71
       ]
     },
-    "offenseRating": 27.3,
-    "defenseRating": 31.0,
-    "specialTeamsRating": -0.3
+    "offenseRating": 31.4,
+    "defenseRating": 30.1,
+    "specialTeamsRating": 0.4
   },
   "usc": {
     "id": "usc",
@@ -16902,7 +16998,7 @@ const TEAMS_DATABASE = {
       "turnover": "Coliseum Turnover Margin Luck",
       "crowd": "LA Memorial Coliseum Roar"
     },
-    "baseSpRating": 7.0,
+    "baseSpRating": 5.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
     "badgeText": "USC",
     "schedule": [
@@ -17312,8 +17408,8 @@ const TEAMS_DATABASE = {
         "location": "University Park, PA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
-        "overUnder": 58.5,
+        "vegasSpread": -1.5,
+        "overUnder": 54.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 33,
         "projScoreUt": 23,
@@ -17472,8 +17568,8 @@ const TEAMS_DATABASE = {
         "location": "Los Angeles, CA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 7.5,
-        "overUnder": 54.5,
+        "vegasSpread": 6.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 14,
         "projScoreUt": 20,
@@ -17552,8 +17648,8 @@ const TEAMS_DATABASE = {
         "location": "Bloomington, IN",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 10,
-        "overUnder": 58.5,
+        "vegasSpread": 9.5,
+        "overUnder": 51.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 22,
         "projScoreUt": 20,
@@ -17766,7 +17862,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 45,
+        "actualScoreUt": 45,
+        "finalOppScore": 10,
+        "actualScoreOpp": 10,
+        "finalWin": true
       }
     ],
     "playoffContenderRank": 15,
@@ -17791,9 +17893,9 @@ const TEAMS_DATABASE = {
         91
       ]
     },
-    "offenseRating": 31.9,
+    "offenseRating": 30.4,
     "defenseRating": 24.6,
-    "specialTeamsRating": -0.3
+    "specialTeamsRating": -0.2
   },
   "floridastate": {
     "id": "floridastate",
@@ -17829,7 +17931,7 @@ const TEAMS_DATABASE = {
       "turnover": "Doak Campbell Turnover Luck",
       "crowd": "Doak Campbell War Chant Roar"
     },
-    "baseSpRating": -7.7,
+    "baseSpRating": -11.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
     "badgeText": "FSU",
     "schedule": [
@@ -18258,8 +18360,8 @@ const TEAMS_DATABASE = {
         "location": "Miami Gardens, FL",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 16.5,
-        "overUnder": 53.5,
+        "vegasSpread": 20.5,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 14,
         "projScoreUt": 20,
@@ -18339,8 +18441,8 @@ const TEAMS_DATABASE = {
         "location": "Tallahassee, FL",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": 1.5,
-        "overUnder": 51.5,
+        "vegasSpread": -4.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 78,
         "projScoreUt": 36,
@@ -18712,10 +18814,16 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 10,
+        "actualScoreUt": 10,
+        "finalOppScore": 26,
+        "actualScoreOpp": 26,
+        "finalWin": false
       }
     ],
-    "playoffContenderRank": 31,
+    "playoffContenderRank": 29,
     "seasonBaselineSpRating": 7.7,
     "preseasonBaseline": {
       "baseSpRating": 25.18,
@@ -18737,9 +18845,9 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 25.9,
-    "defenseRating": 33.3,
-    "specialTeamsRating": -0.3
+    "offenseRating": 23.5,
+    "defenseRating": 35.5,
+    "specialTeamsRating": 0.4
   },
   "clemson": {
     "id": "clemson",
@@ -18775,7 +18883,7 @@ const TEAMS_DATABASE = {
       "turnover": "Memorial Stadium Turnover Luck",
       "crowd": "Memorial Stadium (Death Valley) Roar"
     },
-    "baseSpRating": -6.3,
+    "baseSpRating": -9.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
     "badgeText": "CLEM",
     "schedule": [
@@ -19302,8 +19410,8 @@ const TEAMS_DATABASE = {
         "location": "Tallahassee, FL",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -1.5,
-        "overUnder": 51.5,
+        "vegasSpread": 4.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 22,
         "projScoreUt": 26,
@@ -19676,10 +19784,16 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.8 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 21,
+        "actualScoreUt": 21,
+        "finalOppScore": 17,
+        "actualScoreOpp": 17,
+        "finalWin": true
       }
     ],
-    "playoffContenderRank": 30,
+    "playoffContenderRank": 28,
     "seasonBaselineSpRating": 6.0,
     "preseasonBaseline": {
       "baseSpRating": 23.8,
@@ -19701,9 +19815,9 @@ const TEAMS_DATABASE = {
         94
       ]
     },
-    "offenseRating": 19.5,
-    "defenseRating": 26.1,
-    "specialTeamsRating": 0.3
+    "offenseRating": 16.2,
+    "defenseRating": 26.4,
+    "specialTeamsRating": 0.6
   },
   "smu": {
     "id": "smu",
@@ -19739,7 +19853,7 @@ const TEAMS_DATABASE = {
       "turnover": "Ford Stadium Turnover Luck",
       "crowd": "Gerald J. Ford Stadium Roar"
     },
-    "baseSpRating": -2.8,
+    "baseSpRating": -8.4,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
     "badgeText": "SMU",
     "schedule": [
@@ -20506,8 +20620,8 @@ const TEAMS_DATABASE = {
         "location": "Notre Dame, IN",
         "isMarquee": true,
         "isConf": false,
-        "vegasSpread": 17.5,
-        "overUnder": 56.5,
+        "vegasSpread": 20.5,
+        "overUnder": 55.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 2,
         "projScoreUt": 14,
@@ -20639,10 +20753,16 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 34,
+        "actualScoreUt": 34,
+        "finalOppScore": 35,
+        "actualScoreOpp": 35,
+        "finalWin": false
       }
     ],
-    "playoffContenderRank": 28,
+    "playoffContenderRank": 27,
     "seasonBaselineSpRating": 13.7,
     "preseasonBaseline": {
       "baseSpRating": 23,
@@ -20664,9 +20784,9 @@ const TEAMS_DATABASE = {
         87
       ]
     },
-    "offenseRating": 24.9,
-    "defenseRating": 27.3,
-    "specialTeamsRating": -0.4
+    "offenseRating": 23.1,
+    "defenseRating": 31.4,
+    "specialTeamsRating": -0.1
   },
   "texastech": {
     "id": "texastech",
@@ -20692,7 +20812,7 @@ const TEAMS_DATABASE = {
     "conference": "Big 12",
     "apRank": "#9 AP",
     "apPoints": "1,166 PTS",
-    "baseSpRating": 12.1,
+    "baseSpRating": 13.7,
     "playoffContenderRank": 9,
     "themeClass": "theme-texastech",
     "colors": {
@@ -21393,8 +21513,8 @@ const TEAMS_DATABASE = {
         "location": "Stillwater, OK",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -15.5,
-        "overUnder": 61.5,
+        "vegasSpread": 4.5,
+        "overUnder": 74.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 32,
         "projScoreUt": 35,
@@ -21607,7 +21727,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 48,
+        "actualScoreUt": 48,
+        "finalOppScore": 27,
+        "actualScoreOpp": 27,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 19.2,
@@ -21631,9 +21757,9 @@ const TEAMS_DATABASE = {
         94
       ]
     },
-    "offenseRating": 34.1,
-    "defenseRating": 22.2,
-    "specialTeamsRating": 0.2
+    "offenseRating": 36.2,
+    "defenseRating": 23.1,
+    "specialTeamsRating": 0.6
   },
   "utah": {
     "id": "utah",
@@ -21656,7 +21782,7 @@ const TEAMS_DATABASE = {
     "stadium": "Rice-Eccles Stadium",
     "stadiumCapacity": "51,444",
     "stadiumCity": "Salt Lake City, UT",
-    "baseSpRating": 13.4,
+    "baseSpRating": 14.4,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
     "colors": {
       "primary": "#CC0000",
@@ -22117,7 +22243,7 @@ const TEAMS_DATABASE = {
         "isMarquee": true,
         "isConf": true,
         "vegasSpread": -6.5,
-        "overUnder": 50.5,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 61,
         "projScoreUt": 28,
@@ -22276,8 +22402,8 @@ const TEAMS_DATABASE = {
         "location": "Salt Lake City, UT",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -3,
-        "overUnder": 51.5,
+        "vegasSpread": -4,
+        "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 60,
         "projScoreUt": 25,
@@ -22570,7 +22696,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 52,
+        "actualScoreUt": 52,
+        "finalOppScore": 28,
+        "actualScoreOpp": 28,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 14.5,
@@ -22594,8 +22726,8 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 33.9,
-    "defenseRating": 20.5,
+    "offenseRating": 34.5,
+    "defenseRating": 20.1,
     "specialTeamsRating": 0.0
   },
   "iowa": {
@@ -22619,7 +22751,7 @@ const TEAMS_DATABASE = {
     "stadium": "Kinnick Stadium",
     "stadiumCapacity": "69,250",
     "stadiumCity": "Iowa City, IA",
-    "baseSpRating": 6.8,
+    "baseSpRating": 12.3,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
     "colors": {
       "primary": "#FFE100",
@@ -22999,7 +23131,7 @@ const TEAMS_DATABASE = {
         "location": "Seattle, WA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 1.5,
+        "vegasSpread": 3,
         "overUnder": 41.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 36,
@@ -23532,7 +23664,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-1.4 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 31,
+        "actualScoreUt": 31,
+        "finalOppScore": 7,
+        "actualScoreOpp": 7,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 8.0,
@@ -23556,9 +23694,9 @@ const TEAMS_DATABASE = {
         92
       ]
     },
-    "offenseRating": 26.4,
-    "defenseRating": 20.2,
-    "specialTeamsRating": 0.6
+    "offenseRating": 28.8,
+    "defenseRating": 16.8,
+    "specialTeamsRating": 0.3
   },
   "missouri": {
     "id": "missouri",
@@ -23581,7 +23719,7 @@ const TEAMS_DATABASE = {
     "stadium": "Faurot Field at Memorial Stadium",
     "stadiumCapacity": "62,621",
     "stadiumCity": "Columbia, MO",
-    "baseSpRating": 8.9,
+    "baseSpRating": 1.0,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
     "colors": {
       "primary": "#F1B82D",
@@ -23961,7 +24099,7 @@ const TEAMS_DATABASE = {
         "location": "Columbia, MO",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
+        "vegasSpread": -4.5,
         "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 38,
@@ -24494,7 +24632,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 31,
+        "actualScoreUt": 31,
+        "finalOppScore": 34,
+        "actualScoreOpp": 34,
+        "finalWin": false
       }
     ],
     "seasonBaselineSpRating": 16.2,
@@ -24518,9 +24662,9 @@ const TEAMS_DATABASE = {
         49
       ]
     },
-    "offenseRating": 30.6,
-    "defenseRating": 21.2,
-    "specialTeamsRating": -0.5
+    "offenseRating": 27.6,
+    "defenseRating": 26.3,
+    "specialTeamsRating": -0.3
   },
   "arizona": {
     "id": "arizona",
@@ -24543,7 +24687,7 @@ const TEAMS_DATABASE = {
     "stadium": "Arizona Stadium",
     "stadiumCapacity": "50,782",
     "stadiumCity": "Tucson, AZ",
-    "baseSpRating": 2.9,
+    "baseSpRating": 3.2,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
     "colors": {
       "primary": "#CC0033",
@@ -25457,7 +25601,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 42,
+        "actualScoreUt": 42,
+        "finalOppScore": 21,
+        "actualScoreOpp": 21,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 8.6,
@@ -25482,8 +25632,8 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 30.7,
-    "defenseRating": 27.3,
-    "specialTeamsRating": -0.5
+    "defenseRating": 27.5,
+    "specialTeamsRating": 0.0
   },
   "washington": {
     "id": "washington",
@@ -25506,7 +25656,7 @@ const TEAMS_DATABASE = {
     "stadium": "Husky Stadium",
     "stadiumCapacity": "70,138",
     "stadiumCity": "Seattle, WA",
-    "baseSpRating": 0.1,
+    "baseSpRating": -1.3,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
     "colors": {
       "primary": "#4B2E83",
@@ -25886,7 +26036,7 @@ const TEAMS_DATABASE = {
         "location": "Seattle, WA",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": -1.5,
+        "vegasSpread": -3,
         "overUnder": 41.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 64,
@@ -26420,7 +26570,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 33,
+        "actualScoreUt": 33,
+        "finalOppScore": 27,
+        "actualScoreOpp": 27,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 11.2,
@@ -26444,9 +26600,9 @@ const TEAMS_DATABASE = {
         19
       ]
     },
-    "offenseRating": 26.6,
-    "defenseRating": 26.2,
-    "specialTeamsRating": -0.3
+    "offenseRating": 25.8,
+    "defenseRating": 27.3,
+    "specialTeamsRating": 0.2
   },
   "houston": {
     "id": "houston",
@@ -26469,7 +26625,7 @@ const TEAMS_DATABASE = {
     "stadium": "TDECU Stadium",
     "stadiumCapacity": "40,000",
     "stadiumCity": "Houston, TX",
-    "baseSpRating": -1.8,
+    "baseSpRating": 4.0,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
     "colors": {
       "primary": "#C8102E",
@@ -27010,7 +27166,7 @@ const TEAMS_DATABASE = {
         "isMarquee": true,
         "isConf": true,
         "vegasSpread": 6.5,
-        "overUnder": 50.5,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 39,
         "projScoreUt": 24,
@@ -27382,7 +27538,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 30,
+        "actualScoreUt": 30,
+        "finalOppScore": 27,
+        "actualScoreOpp": 27,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 11.2,
@@ -27406,9 +27568,9 @@ const TEAMS_DATABASE = {
         91
       ]
     },
-    "offenseRating": 26.6,
-    "defenseRating": 28.0,
-    "specialTeamsRating": -0.4
+    "offenseRating": 29.1,
+    "defenseRating": 25.5,
+    "specialTeamsRating": 0.4
   },
   "louisville": {
     "id": "louisville",
@@ -27431,7 +27593,7 @@ const TEAMS_DATABASE = {
     "stadium": "L&N Federal Credit Union Stadium",
     "stadiumCapacity": "60,800",
     "stadiumCity": "Louisville, KY",
-    "baseSpRating": 11.4,
+    "baseSpRating": 5.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
     "colors": {
       "primary": "#C90000",
@@ -28344,7 +28506,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.15,
           "underAlert": true,
           "summary": "-5.8 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 21,
+        "actualScoreUt": 21,
+        "finalOppScore": 24,
+        "actualScoreOpp": 24,
+        "finalWin": false
       }
     ],
     "seasonBaselineSpRating": 12.7,
@@ -28368,9 +28536,9 @@ const TEAMS_DATABASE = {
         84
       ]
     },
-    "offenseRating": 33.2,
-    "defenseRating": 22.0,
-    "specialTeamsRating": 0.2
+    "offenseRating": 30.8,
+    "defenseRating": 24.9,
+    "specialTeamsRating": -0.3
   },
   "colorado": {
     "id": "colorado",
@@ -28401,7 +28569,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#171510",
       "bgBase": "#0B0A08"
     },
-    "baseSpRating": -18.8,
+    "baseSpRating": -19.3,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/38.png",
     "badgeText": "COL",
     "sliderLabels": {
@@ -29308,7 +29476,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 47,
+        "actualScoreUt": 47,
+        "finalOppScore": 28,
+        "actualScoreOpp": 28,
+        "finalWin": true
       }
     ],
     "seasonBaselineSpRating": 1.0,
@@ -29332,9 +29506,9 @@ const TEAMS_DATABASE = {
         57
       ]
     },
-    "offenseRating": 17.1,
-    "defenseRating": 35.4,
-    "specialTeamsRating": -0.5
+    "offenseRating": 17.3,
+    "defenseRating": 36.0,
+    "specialTeamsRating": -0.6
   },
   "arizonastate": {
     "id": "arizonastate",
@@ -29346,7 +29520,7 @@ const TEAMS_DATABASE = {
     "conference": "Big 12",
     "apRank": "NR",
     "apPoints": "",
-    "playoffContenderRank": 33,
+    "playoffContenderRank": 30,
     "headCoach": "Kenny Dillingham",
     "offensiveCoordinator": "Marcus Arroyo",
     "defensiveCoordinator": "Brian Ward",
@@ -29366,7 +29540,7 @@ const TEAMS_DATABASE = {
       "bgBase": "#0D0508",
       "border": "rgba(140, 29, 64, 0.45)"
     },
-    "baseSpRating": -11.5,
+    "baseSpRating": -11.8,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
     "badgeText": "ASU",
     "sliderLabels": {
@@ -30274,7 +30448,13 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "-0.6 pts weather drag"
-        }
+        },
+        "isFinal": true,
+        "finalTeamScore": 21,
+        "actualScoreUt": 21,
+        "finalOppScore": 42,
+        "actualScoreOpp": 42,
+        "finalWin": false
       }
     ],
     "seasonBaselineSpRating": 5.0,
@@ -30298,9 +30478,9 @@ const TEAMS_DATABASE = {
         31
       ]
     },
-    "offenseRating": 21.5,
-    "defenseRating": 32.4,
-    "specialTeamsRating": -0.6
+    "offenseRating": 20.5,
+    "defenseRating": 32.2,
+    "specialTeamsRating": -0.1
   },
   "ucla": {
     "id": "ucla",
@@ -30323,7 +30503,7 @@ const TEAMS_DATABASE = {
     "stadium": "Rose Bowl",
     "stadiumCapacity": "89,702",
     "stadiumCity": "Pasadena, CA",
-    "baseSpRating": 3.0,
+    "baseSpRating": -1.0,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
     "colors": {
       "primary": "#2774AE",
@@ -30515,8 +30695,8 @@ const TEAMS_DATABASE = {
         "location": "Eugene, OR",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 12.5,
-        "overUnder": 60.5,
+        "vegasSpread": 10,
+        "overUnder": 57.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 45,
         "projScoreUt": 24,
@@ -30953,7 +31133,7 @@ const TEAMS_DATABASE = {
         },
         "oppId": "usc",
         "is_tracked": true,
-        "isFinal": false,
+        "isFinal": true,
         "mcCoverProb": 68.3,
         "mcOverProb": 55.2,
         "mcRecommendedAts": "UCLA +7.0",
@@ -30994,11 +31174,16 @@ const TEAMS_DATABASE = {
         "preseasonProjUt": 17,
         "preseasonProjOpp": 36,
         "preseasonWinProb": 9,
-        "preseasonSpread": 18.5
+        "preseasonSpread": 18.5,
+        "finalTeamScore": 10,
+        "actualScoreUt": 10,
+        "finalOppScore": 45,
+        "actualScoreOpp": 45,
+        "finalWin": false
       }
     ],
-    "offenseRating": 25.1,
-    "defenseRating": 22.1,
+    "offenseRating": 21.8,
+    "defenseRating": 22.8,
     "specialTeamsRating": 0.0,
     "qbStatus": {
       "starterOut": "Nico Iamaleava",
@@ -31029,7 +31214,7 @@ const TEAMS_DATABASE = {
     "stadium": "Kroger Field",
     "stadiumCapacity": "61,000",
     "stadiumCity": "Lexington, KY",
-    "baseSpRating": 0.2,
+    "baseSpRating": -4.2,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
     "colors": {
       "primary": "#0033A0",
@@ -31260,7 +31445,7 @@ const TEAMS_DATABASE = {
         "location": "Lexington, KY",
         "isMarquee": true,
         "isConf": true,
-        "vegasSpread": 10,
+        "vegasSpread": 9.5,
         "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 65,
@@ -31626,7 +31811,7 @@ const TEAMS_DATABASE = {
         },
         "oppId": "louisville",
         "is_tracked": true,
-        "isFinal": false,
+        "isFinal": true,
         "mcCoverProb": 51.1,
         "mcOverProb": 13.4,
         "mcRecommendedAts": "PASS (Fair Market Line)",
@@ -31667,12 +31852,17 @@ const TEAMS_DATABASE = {
         "preseasonProjUt": 20,
         "preseasonProjOpp": 33,
         "preseasonWinProb": 16,
-        "preseasonSpread": 13
+        "preseasonSpread": 13,
+        "finalTeamScore": 24,
+        "actualScoreUt": 24,
+        "finalOppScore": 21,
+        "actualScoreOpp": 21,
+        "finalWin": true
       }
     ],
-    "offenseRating": 26.0,
-    "defenseRating": 25.8,
-    "specialTeamsRating": 0.0
+    "offenseRating": 24.8,
+    "defenseRating": 28.6,
+    "specialTeamsRating": -0.4
   },
   "wakeforest": {
     "id": "wakeforest",
@@ -31695,7 +31885,7 @@ const TEAMS_DATABASE = {
     "stadium": "Allegacy Federal Credit Union Stadium",
     "stadiumCapacity": "31,500",
     "stadiumCity": "Winston-Salem, NC",
-    "baseSpRating": 14.4,
+    "baseSpRating": 17.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
     "colors": {
       "primary": "#9E7E38",
@@ -32325,7 +32515,7 @@ const TEAMS_DATABASE = {
         },
         "oppId": null,
         "is_tracked": false,
-        "isFinal": false,
+        "isFinal": true,
         "mcCoverProb": 40.6,
         "mcOverProb": 57.8,
         "mcRecommendedAts": "DUKE +14.5",
@@ -32362,12 +32552,17 @@ const TEAMS_DATABASE = {
           "turnoverMultiplier": 1.0,
           "underAlert": false,
           "summary": "Neutral weather"
-        }
+        },
+        "finalTeamScore": 31,
+        "actualScoreUt": 31,
+        "finalOppScore": 7,
+        "actualScoreOpp": 7,
+        "finalWin": true
       }
     ],
-    "offenseRating": 34.5,
-    "defenseRating": 20.1,
-    "specialTeamsRating": 0.0
+    "offenseRating": 34.0,
+    "defenseRating": 17.0,
+    "specialTeamsRating": 0.6
   }
 };
 
