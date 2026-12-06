@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T22:11:25.932954+00:00",
+  "updatedAt": "2026-12-06T16:55:50.220621+00:00",
   "season": 2026,
   "overallStats": {
     "totalGames": 326,
@@ -23992,6 +23992,289 @@
           "delta": 0.0,
           "offense": 33.8,
           "defense": 17.2,
+          "specialTeams": 1.4
+        }
+      },
+      "unplayedGamesRecalculated": 0,
+      "blowoutGamesCalibrated": 0
+    },
+    {
+      "timestamp": "2026-12-06T16:55:48.106014+00:00",
+      "gamesEvaluated": 815,
+      "modelMae": 13.61,
+      "vegasMae": 11.7,
+      "modelBeatVegasPct": 38.9,
+      "ratingShifts": {
+        "byu": {
+          "old": 12.4,
+          "new": 12.3,
+          "delta": -0.1,
+          "offense": 30.1,
+          "defense": 19.2,
+          "specialTeams": 1.4
+        },
+        "texas": {
+          "old": 17.9,
+          "new": 17.4,
+          "delta": -0.5,
+          "offense": 33.2,
+          "defense": 17.1,
+          "specialTeams": 1.3
+        },
+        "michigan": {
+          "old": -16.3,
+          "new": -16.3,
+          "delta": 0.0,
+          "offense": 12.5,
+          "defense": 27.3,
+          "specialTeams": -1.5
+        },
+        "ohiostate": {
+          "old": 8.1,
+          "new": 8.2,
+          "delta": 0.1,
+          "offense": 30.1,
+          "defense": 22.0,
+          "specialTeams": 0.1
+        },
+        "georgia": {
+          "old": 22.6,
+          "new": 22.8,
+          "delta": 0.2,
+          "offense": 35.9,
+          "defense": 13.9,
+          "specialTeams": 0.8
+        },
+        "alabama": {
+          "old": 13.0,
+          "new": 13.1,
+          "delta": 0.1,
+          "offense": 32.6,
+          "defense": 21.0,
+          "specialTeams": 1.5
+        },
+        "oregon": {
+          "old": 4.7,
+          "new": 4.8,
+          "delta": 0.1,
+          "offense": 28.3,
+          "defense": 24.3,
+          "specialTeams": 0.8
+        },
+        "pennstate": {
+          "old": -11.8,
+          "new": -11.9,
+          "delta": -0.1,
+          "offense": 20.4,
+          "defense": 32.0,
+          "specialTeams": -0.3
+        },
+        "notredame": {
+          "old": 20.6,
+          "new": 20.5,
+          "delta": -0.1,
+          "offense": 35.0,
+          "defense": 16.0,
+          "specialTeams": 1.5
+        },
+        "lsu": {
+          "old": 2.2,
+          "new": 2.3,
+          "delta": 0.1,
+          "offense": 26.1,
+          "defense": 22.3,
+          "specialTeams": -1.5
+        },
+        "tennessee": {
+          "old": 13.9,
+          "new": 14.0,
+          "delta": 0.1,
+          "offense": 29.0,
+          "defense": 16.6,
+          "specialTeams": 1.6
+        },
+        "indiana": {
+          "old": 8.1,
+          "new": 8.2,
+          "delta": 0.1,
+          "offense": 27.9,
+          "defense": 19.1,
+          "specialTeams": -0.6
+        },
+        "miami": {
+          "old": 17.7,
+          "new": 16.9,
+          "delta": -0.8,
+          "offense": 37.0,
+          "defense": 21.0,
+          "specialTeams": 0.9
+        },
+        "texasam": {
+          "old": -16.0,
+          "new": -16.1,
+          "delta": -0.1,
+          "offense": 12.0,
+          "defense": 29.6,
+          "specialTeams": 1.5
+        },
+        "olemiss": {
+          "old": 6.2,
+          "new": 6.2,
+          "delta": 0.0,
+          "offense": 32.5,
+          "defense": 27.8,
+          "specialTeams": 1.5
+        },
+        "oklahoma": {
+          "old": 3.3,
+          "new": 3.1,
+          "delta": -0.2,
+          "offense": 23.5,
+          "defense": 21.5,
+          "specialTeams": 1.1
+        },
+        "boisestate": {
+          "old": 2.7,
+          "new": 3.1,
+          "delta": 0.4,
+          "offense": 32.2,
+          "defense": 30.5,
+          "specialTeams": 1.4
+        },
+        "usc": {
+          "old": 7.0,
+          "new": 7.1,
+          "delta": 0.1,
+          "offense": 31.5,
+          "defense": 24.4,
+          "specialTeams": 0.0
+        },
+        "floridastate": {
+          "old": -13.4,
+          "new": -13.6,
+          "delta": -0.2,
+          "offense": 22.3,
+          "defense": 36.7,
+          "specialTeams": 0.8
+        },
+        "clemson": {
+          "old": -9.5,
+          "new": -9.2,
+          "delta": 0.3,
+          "offense": 15.6,
+          "defense": 25.9,
+          "specialTeams": 1.1
+        },
+        "smu": {
+          "old": -11.2,
+          "new": -11.2,
+          "delta": 0.0,
+          "offense": 21.1,
+          "defense": 32.1,
+          "specialTeams": -0.2
+        },
+        "texastech": {
+          "old": 15.1,
+          "new": 14.7,
+          "delta": -0.4,
+          "offense": 35.2,
+          "defense": 22.1,
+          "specialTeams": 1.6
+        },
+        "utah": {
+          "old": 13.4,
+          "new": 13.1,
+          "delta": -0.3,
+          "offense": 33.1,
+          "defense": 19.9,
+          "specialTeams": -0.1
+        },
+        "iowa": {
+          "old": 12.6,
+          "new": 12.6,
+          "delta": 0.0,
+          "offense": 28.6,
+          "defense": 16.8,
+          "specialTeams": 0.8
+        },
+        "missouri": {
+          "old": 0.0,
+          "new": 0.0,
+          "delta": 0.0,
+          "offense": 27.3,
+          "defense": 26.7,
+          "specialTeams": -0.6
+        },
+        "arizona": {
+          "old": 3.5,
+          "new": 3.4,
+          "delta": -0.1,
+          "offense": 30.0,
+          "defense": 27.6,
+          "specialTeams": 1.0
+        },
+        "washington": {
+          "old": -1.5,
+          "new": -1.4,
+          "delta": 0.1,
+          "offense": 25.9,
+          "defense": 27.6,
+          "specialTeams": 0.3
+        },
+        "houston": {
+          "old": 5.0,
+          "new": 5.2,
+          "delta": 0.2,
+          "offense": 29.9,
+          "defense": 26.1,
+          "specialTeams": 1.4
+        },
+        "louisville": {
+          "old": 3.2,
+          "new": 3.3,
+          "delta": 0.1,
+          "offense": 30.1,
+          "defense": 25.7,
+          "specialTeams": -1.1
+        },
+        "colorado": {
+          "old": -19.9,
+          "new": -19.7,
+          "delta": 0.2,
+          "offense": 18.4,
+          "defense": 36.8,
+          "specialTeams": -1.3
+        },
+        "arizonastate": {
+          "old": -14.0,
+          "new": -14.0,
+          "delta": 0.0,
+          "offense": 19.7,
+          "defense": 33.9,
+          "specialTeams": 0.2
+        },
+        "ucla": {
+          "old": 1.1,
+          "new": 0.2,
+          "delta": -0.9,
+          "offense": 21.9,
+          "defense": 22.1,
+          "specialTeams": 0.4
+        },
+        "kentucky": {
+          "old": -5.1,
+          "new": -5.1,
+          "delta": 0.0,
+          "offense": 24.6,
+          "defense": 29.5,
+          "specialTeams": -0.2
+        },
+        "wakeforest": {
+          "old": 18.0,
+          "new": 18.0,
+          "delta": 0.0,
+          "offense": 33.9,
+          "defense": 17.3,
           "specialTeams": 1.4
         }
       },

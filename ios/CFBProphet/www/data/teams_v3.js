@@ -532,9 +532,9 @@ const TEAMS_DATABASE = {
     "shortName": "BYU",
     "abbr": "BYU",
     "conference": "Big 12",
-    "apRank": "#9 AP",
-    "apPoints": "1,172 PTS",
-    "playoffContenderRank": 9,
+    "apRank": "#10 AP",
+    "apPoints": "1,088 PTS",
+    "playoffContenderRank": 10,
     "themeClass": "theme-byu",
     "headCoach": "Kalani Sitake",
     "offensiveCoordinator": "Aaron Roderick",
@@ -546,7 +546,7 @@ const TEAMS_DATABASE = {
     "stadium": "LaVell Edwards Stadium",
     "stadiumCapacity": "63,470",
     "stadiumCity": "Provo, UT",
-    "baseSpRating": 12.4,
+    "baseSpRating": 12.3,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
     "colors": {
       "primary": "#002E5D",
@@ -1492,7 +1492,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 30.1,
-    "defenseRating": 19.1,
+    "defenseRating": 19.2,
     "specialTeamsRating": 1.4
   },
   "texas": {
@@ -1504,7 +1504,7 @@ const TEAMS_DATABASE = {
     "mascot": "Longhorns",
     "conference": "SEC",
     "apRank": "#5 AP",
-    "apPoints": "1,462 PTS",
+    "apPoints": "1,314 PTS",
     "headCoach": "Steve Sarkisian",
     "defensiveCoordinator": "Will Muschamp",
     "offensiveCoordinator": "Kyle Flood",
@@ -1523,7 +1523,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0E121C",
       "bgBase": "#07090E"
     },
-    "baseSpRating": 17.9,
+    "baseSpRating": 17.4,
     "playoffContenderRank": 5,
     "sliderLabels": {
       "qb": "Arch Manning & Cam Coleman Passing Attack",
@@ -2464,8 +2464,8 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 33.2,
-    "defenseRating": 16.7,
-    "specialTeamsRating": 1.4
+    "defenseRating": 17.1,
+    "specialTeamsRating": 1.3
   },
   "michigan": {
     "id": "michigan",
@@ -3434,8 +3434,8 @@ const TEAMS_DATABASE = {
         21
       ]
     },
-    "offenseRating": 12.4,
-    "defenseRating": 27.2,
+    "offenseRating": 12.5,
+    "defenseRating": 27.3,
     "specialTeamsRating": -1.5
   },
   "ohiostate": {
@@ -3446,8 +3446,8 @@ const TEAMS_DATABASE = {
     "abbr": "OSU",
     "mascot": "Buckeyes",
     "conference": "Big Ten",
-    "apRank": "#20 AP",
-    "apPoints": "303 PTS",
+    "apRank": "#22 AP",
+    "apPoints": "277 PTS",
     "headCoach": "Ryan Day",
     "defensiveCoordinator": "Matt Patricia",
     "offensiveCoordinator": "Arthur Smith",
@@ -3465,8 +3465,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#1A1010",
       "bgBase": "#0D0808"
     },
-    "baseSpRating": 8.1,
-    "playoffContenderRank": 19,
+    "baseSpRating": 8.2,
+    "playoffContenderRank": 21,
     "sliderLabels": {
       "qb": "Luke Fahey Passing Attack (Sayin Out)",
       "ground": "Bo Jackson & Isaiah West Ground Attack",
@@ -4406,7 +4406,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 30.1,
-    "defenseRating": 22.1,
+    "defenseRating": 22.0,
     "specialTeamsRating": 0.1,
     "qbStatus": {
       "starterOut": "Julian Sayin",
@@ -4425,7 +4425,7 @@ const TEAMS_DATABASE = {
     "mascot": "Bulldogs",
     "conference": "SEC",
     "apRank": "#1 AP",
-    "apPoints": "1,738 PTS (58 1st)",
+    "apPoints": "1,641 PTS (57 1st)",
     "headCoach": "Kirby Smart",
     "defensiveCoordinator": "Glenn Schumann",
     "offensiveCoordinator": "Mike Bobo",
@@ -4443,7 +4443,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#170C0F",
       "bgBase": "#0A0507"
     },
-    "baseSpRating": 22.6,
+    "baseSpRating": 22.8,
     "playoffContenderRank": 1,
     "sliderLabels": {
       "qb": "Gunner Stockton Execution",
@@ -5384,8 +5384,8 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 35.9,
-    "defenseRating": 14.0,
-    "specialTeamsRating": 0.7
+    "defenseRating": 13.9,
+    "specialTeamsRating": 0.8
   },
   "alabama": {
     "id": "alabama",
@@ -5396,7 +5396,7 @@ const TEAMS_DATABASE = {
     "mascot": "Crimson Tide",
     "conference": "SEC",
     "apRank": "#13 AP",
-    "apPoints": "899 PTS",
+    "apPoints": "854 PTS",
     "headCoach": "Kalen DeBoer",
     "defensiveCoordinator": "Kane Wommack",
     "offensiveCoordinator": "Nick Sheridan",
@@ -5414,7 +5414,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#180B0E",
       "bgBase": "#0C0507"
     },
-    "baseSpRating": 13.0,
+    "baseSpRating": 13.1,
     "playoffContenderRank": 13,
     "sliderLabels": {
       "qb": "Keelon Russell Air Attack",
@@ -6355,7 +6355,7 @@ const TEAMS_DATABASE = {
         96
       ]
     },
-    "offenseRating": 32.5,
+    "offenseRating": 32.6,
     "defenseRating": 21.0,
     "specialTeamsRating": 1.5
   },
@@ -6367,8 +6367,8 @@ const TEAMS_DATABASE = {
     "abbr": "ORE",
     "mascot": "Ducks",
     "conference": "Big Ten",
-    "apRank": "#21 AP",
-    "apPoints": "299 PTS",
+    "apRank": "#20 AP",
+    "apPoints": "309 PTS",
     "headCoach": "Dan Lanning",
     "defensiveCoordinator": "Chris Hampton",
     "offensiveCoordinator": "Will Stein",
@@ -6386,8 +6386,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0B1A12",
       "bgBase": "#050F0A"
     },
-    "baseSpRating": 4.7,
-    "playoffContenderRank": 20,
+    "baseSpRating": 4.8,
+    "playoffContenderRank": 19,
     "sliderLabels": {
       "qb": "Dylan Raiola Passing Attack (Moore Out)",
       "ground": "Jordon Davison & Dierre Hill Jr. Ground Attack",
@@ -7327,7 +7327,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 28.3,
-    "defenseRating": 24.4,
+    "defenseRating": 24.3,
     "specialTeamsRating": 0.8,
     "qbStatus": {
       "starterOut": "Dante Moore",
@@ -7364,7 +7364,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0C1626",
       "bgBase": "#050B14"
     },
-    "baseSpRating": -11.8,
+    "baseSpRating": -11.9,
     "playoffContenderRank": 29,
     "sliderLabels": {
       "qb": "Rocco Becht Air Attack",
@@ -8303,7 +8303,7 @@ const TEAMS_DATABASE = {
         84
       ]
     },
-    "offenseRating": 20.5,
+    "offenseRating": 20.4,
     "defenseRating": 32.0,
     "specialTeamsRating": -0.3
   },
@@ -8316,7 +8316,7 @@ const TEAMS_DATABASE = {
     "mascot": "Fighting Irish",
     "conference": "Independent",
     "apRank": "#3 AP",
-    "apPoints": "1,612 PTS",
+    "apPoints": "1,505 PTS",
     "headCoach": "Marcus Freeman",
     "defensiveCoordinator": "Chris Ash",
     "offensiveCoordinator": "Mike Denbrock",
@@ -8334,7 +8334,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0E1724",
       "bgBase": "#060B12"
     },
-    "baseSpRating": 20.6,
+    "baseSpRating": 20.5,
     "playoffContenderRank": 3,
     "sliderLabels": {
       "qb": "CJ Carr Execution",
@@ -9274,7 +9274,7 @@ const TEAMS_DATABASE = {
         92
       ]
     },
-    "offenseRating": 35.1,
+    "offenseRating": 35.0,
     "defenseRating": 16.0,
     "specialTeamsRating": 1.5
   },
@@ -9305,7 +9305,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#191124",
       "bgBase": "#0E0914"
     },
-    "baseSpRating": 2.2,
+    "baseSpRating": 2.3,
     "playoffContenderRank": 26,
     "sliderLabels": {
       "qb": "Sam Leavitt Execution",
@@ -10245,7 +10245,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 26.1,
-    "defenseRating": 22.4,
+    "defenseRating": 22.3,
     "specialTeamsRating": -1.5
   },
   "tennessee": {
@@ -10256,8 +10256,8 @@ const TEAMS_DATABASE = {
     "abbr": "TENN",
     "mascot": "Volunteers",
     "conference": "SEC",
-    "apRank": "#6 AP",
-    "apPoints": "1,367 PTS",
+    "apRank": "#7 AP",
+    "apPoints": "1,268 PTS",
     "headCoach": "Josh Heupel",
     "defensiveCoordinator": "Jim Knowles",
     "offensiveCoordinator": "Joey Halzle",
@@ -10275,8 +10275,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#1A1007",
       "bgBase": "#0D0803"
     },
-    "baseSpRating": 13.9,
-    "playoffContenderRank": 6,
+    "baseSpRating": 14.0,
+    "playoffContenderRank": 7,
     "sliderLabels": {
       "qb": "Faizon Brandon Pinpoint Air Attack",
       "ground": "DeSean Bishop & Javin Gordon Power Ground Attack",
@@ -11215,7 +11215,7 @@ const TEAMS_DATABASE = {
         89
       ]
     },
-    "offenseRating": 28.9,
+    "offenseRating": 29.0,
     "defenseRating": 16.6,
     "specialTeamsRating": 1.6
   },
@@ -11227,8 +11227,8 @@ const TEAMS_DATABASE = {
     "abbr": "IND",
     "mascot": "Hoosiers",
     "conference": "Big Ten",
-    "apRank": "#10 AP",
-    "apPoints": "1,124 PTS",
+    "apRank": "#8 AP",
+    "apPoints": "1,205 PTS",
     "headCoach": "Curt Cignetti",
     "defensiveCoordinator": "Bryant Haines",
     "offensiveCoordinator": "Mike Shanahan",
@@ -11246,8 +11246,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#1A0A0A",
       "bgBase": "#0D0505"
     },
-    "baseSpRating": 8.1,
-    "playoffContenderRank": 10,
+    "baseSpRating": 8.2,
+    "playoffContenderRank": 8,
     "sliderLabels": {
       "qb": "Josh Hoover Execution",
       "ground": "Turbo Richard Ground Attack",
@@ -12185,9 +12185,9 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 28.0,
-    "defenseRating": 19.2,
-    "specialTeamsRating": -0.7
+    "offenseRating": 27.9,
+    "defenseRating": 19.1,
+    "specialTeamsRating": -0.6
   },
   "miami": {
     "id": "miami",
@@ -12197,8 +12197,8 @@ const TEAMS_DATABASE = {
     "abbr": "MIA",
     "mascot": "Hurricanes",
     "conference": "ACC",
-    "apRank": "#4 AP",
-    "apPoints": "1,527 PTS",
+    "apRank": "#6 AP",
+    "apPoints": "1,291 PTS",
     "headCoach": "Mario Cristobal",
     "defensiveCoordinator": "Corey Hetherman",
     "offensiveCoordinator": "Shannon Dawson",
@@ -12216,8 +12216,8 @@ const TEAMS_DATABASE = {
       "bgSurface": "#0B1710",
       "bgBase": "#050F0A"
     },
-    "baseSpRating": 17.7,
-    "playoffContenderRank": 4,
+    "baseSpRating": 16.9,
+    "playoffContenderRank": 6,
     "sliderLabels": {
       "qb": "Darian Mensah Accurate Air Attack",
       "ground": "Mark Fletcher Jr. & Jordan Lyle Ground Attack",
@@ -13156,9 +13156,9 @@ const TEAMS_DATABASE = {
         96
       ]
     },
-    "offenseRating": 37.1,
-    "defenseRating": 20.5,
-    "specialTeamsRating": 1.1
+    "offenseRating": 37.0,
+    "defenseRating": 21.0,
+    "specialTeamsRating": 0.9
   },
   "texasam": {
     "id": "texasam",
@@ -13187,7 +13187,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#140707",
       "bgBase": "#0A0404"
     },
-    "baseSpRating": -16.0,
+    "baseSpRating": -16.1,
     "playoffContenderRank": 32,
     "sliderLabels": {
       "qb": "Marcel Reed Dual-Threat Attack",
@@ -14129,7 +14129,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 12.0,
-    "defenseRating": 29.5,
+    "defenseRating": 29.6,
     "specialTeamsRating": 1.5
   },
   "olemiss": {
@@ -14141,7 +14141,7 @@ const TEAMS_DATABASE = {
     "mascot": "Rebels",
     "conference": "SEC",
     "apRank": "#24 AP",
-    "apPoints": "252 PTS",
+    "apPoints": "239 PTS",
     "headCoach": "Pete Golding",
     "defensiveCoordinator": "Bryan Brown",
     "offensiveCoordinator": "Charlie Weis Jr.",
@@ -15112,7 +15112,7 @@ const TEAMS_DATABASE = {
     "mascot": "Sooners",
     "conference": "SEC",
     "apRank": "#17 AP",
-    "apPoints": "554 PTS",
+    "apPoints": "572 PTS",
     "headCoach": "Brent Venables",
     "defensiveCoordinator": "Zac Alley",
     "offensiveCoordinator": "Joe Jon Finley",
@@ -15130,7 +15130,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#140A0A",
       "bgBase": "#0A0505"
     },
-    "baseSpRating": 3.3,
+    "baseSpRating": 3.1,
     "playoffContenderRank": 17,
     "sliderLabels": {
       "qb": "John Mateer Dual-Threat Execution",
@@ -16071,8 +16071,8 @@ const TEAMS_DATABASE = {
         51
       ]
     },
-    "offenseRating": 23.6,
-    "defenseRating": 21.4,
+    "offenseRating": 23.5,
+    "defenseRating": 21.5,
     "specialTeamsRating": 1.1
   },
   "boisestate": {
@@ -16083,8 +16083,8 @@ const TEAMS_DATABASE = {
     "mascot": "Broncos",
     "abbr": "BSU",
     "conference": "Mountain West",
-    "apRank": "#23 AP",
-    "apPoints": "276 PTS",
+    "apRank": "#21 AP",
+    "apPoints": "291 PTS",
     "headCoach": "Spencer Danielson",
     "offensiveCoordinator": "Nate Potter",
     "defensiveCoordinator": "Erik Chinander",
@@ -16109,7 +16109,7 @@ const TEAMS_DATABASE = {
       "turnover": "Blue Turf Turnover Luck",
       "crowd": "Albertsons Stadium Blue Turf Roar"
     },
-    "baseSpRating": 2.7,
+    "baseSpRating": 3.1,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
     "badgeText": "BSU",
     "schedule": [
@@ -16938,7 +16938,7 @@ const TEAMS_DATABASE = {
         "finalWin": false
       }
     ],
-    "playoffContenderRank": 21,
+    "playoffContenderRank": 20,
     "seasonBaselineSpRating": 8.7,
     "preseasonBaseline": {
       "baseSpRating": 18.5,
@@ -16961,7 +16961,7 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 32.2,
-    "defenseRating": 30.9,
+    "defenseRating": 30.5,
     "specialTeamsRating": 1.4
   },
   "usc": {
@@ -16973,7 +16973,7 @@ const TEAMS_DATABASE = {
     "abbr": "USC",
     "conference": "Big Ten",
     "apRank": "#12 AP",
-    "apPoints": "942 PTS",
+    "apPoints": "895 PTS",
     "headCoach": "Lincoln Riley",
     "offensiveCoordinator": "Josh Henson",
     "defensiveCoordinator": "D'Anton Lynn",
@@ -16998,7 +16998,7 @@ const TEAMS_DATABASE = {
       "turnover": "Coliseum Turnover Margin Luck",
       "crowd": "LA Memorial Coliseum Roar"
     },
-    "baseSpRating": 7.0,
+    "baseSpRating": 7.1,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
     "badgeText": "USC",
     "schedule": [
@@ -17893,7 +17893,7 @@ const TEAMS_DATABASE = {
         91
       ]
     },
-    "offenseRating": 31.4,
+    "offenseRating": 31.5,
     "defenseRating": 24.4,
     "specialTeamsRating": 0.0
   },
@@ -17931,7 +17931,7 @@ const TEAMS_DATABASE = {
       "turnover": "Doak Campbell Turnover Luck",
       "crowd": "Doak Campbell War Chant Roar"
     },
-    "baseSpRating": -13.4,
+    "baseSpRating": -13.6,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
     "badgeText": "FSU",
     "schedule": [
@@ -18845,7 +18845,7 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 22.5,
+    "offenseRating": 22.3,
     "defenseRating": 36.7,
     "specialTeamsRating": 0.8
   },
@@ -18883,7 +18883,7 @@ const TEAMS_DATABASE = {
       "turnover": "Memorial Stadium Turnover Luck",
       "crowd": "Memorial Stadium (Death Valley) Roar"
     },
-    "baseSpRating": -9.5,
+    "baseSpRating": -9.2,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
     "badgeText": "CLEM",
     "schedule": [
@@ -19815,8 +19815,8 @@ const TEAMS_DATABASE = {
         94
       ]
     },
-    "offenseRating": 15.5,
-    "defenseRating": 26.1,
+    "offenseRating": 15.6,
+    "defenseRating": 25.9,
     "specialTeamsRating": 1.1
   },
   "smu": {
@@ -20810,10 +20810,10 @@ const TEAMS_DATABASE = {
     "stadiumCapacity": "60,454",
     "stadiumCity": "Lubbock, TX",
     "conference": "Big 12",
-    "apRank": "#8 AP",
-    "apPoints": "1,278 PTS",
-    "baseSpRating": 15.1,
-    "playoffContenderRank": 8,
+    "apRank": "#9 AP",
+    "apPoints": "1,135 PTS",
+    "baseSpRating": 14.7,
+    "playoffContenderRank": 9,
     "themeClass": "theme-texastech",
     "colors": {
       "primary": "#CC0000",
@@ -21757,8 +21757,8 @@ const TEAMS_DATABASE = {
         94
       ]
     },
-    "offenseRating": 35.3,
-    "defenseRating": 21.8,
+    "offenseRating": 35.2,
+    "defenseRating": 22.1,
     "specialTeamsRating": 1.6
   },
   "utah": {
@@ -21770,7 +21770,7 @@ const TEAMS_DATABASE = {
     "mascot": "Swoop",
     "conference": "Big 12",
     "apRank": "#2 AP",
-    "apPoints": "1,686 PTS (12 1st)",
+    "apPoints": "1,591 PTS (9 1st)",
     "playoffContenderRank": 2,
     "themeClass": "theme-utah",
     "headCoach": "Morgan Scalley",
@@ -21782,7 +21782,7 @@ const TEAMS_DATABASE = {
     "stadium": "Rice-Eccles Stadium",
     "stadiumCapacity": "51,444",
     "stadiumCity": "Salt Lake City, UT",
-    "baseSpRating": 13.4,
+    "baseSpRating": 13.1,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
     "colors": {
       "primary": "#CC0000",
@@ -22726,9 +22726,9 @@ const TEAMS_DATABASE = {
         95
       ]
     },
-    "offenseRating": 33.2,
-    "defenseRating": 19.8,
-    "specialTeamsRating": 0.0
+    "offenseRating": 33.1,
+    "defenseRating": 19.9,
+    "specialTeamsRating": -0.1
   },
   "iowa": {
     "id": "iowa",
@@ -22739,7 +22739,7 @@ const TEAMS_DATABASE = {
     "mascot": "Herky the Hawk",
     "conference": "Big Ten",
     "apRank": "#11 AP",
-    "apPoints": "1,069 PTS",
+    "apPoints": "1,007 PTS",
     "playoffContenderRank": 11,
     "themeClass": "theme-iowa",
     "headCoach": "Kirk Ferentz",
@@ -24675,7 +24675,7 @@ const TEAMS_DATABASE = {
     "mascot": "Wilbur and Wilma Wildcat",
     "conference": "Big 12",
     "apRank": "#14 AP",
-    "apPoints": "788 PTS",
+    "apPoints": "756 PTS",
     "playoffContenderRank": 14,
     "themeClass": "theme-arizona",
     "headCoach": "Brent Brennan",
@@ -24687,7 +24687,7 @@ const TEAMS_DATABASE = {
     "stadium": "Arizona Stadium",
     "stadiumCapacity": "50,782",
     "stadiumCity": "Tucson, AZ",
-    "baseSpRating": 3.5,
+    "baseSpRating": 3.4,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
     "colors": {
       "primary": "#CC0033",
@@ -25631,7 +25631,7 @@ const TEAMS_DATABASE = {
         69
       ]
     },
-    "offenseRating": 30.1,
+    "offenseRating": 30.0,
     "defenseRating": 27.6,
     "specialTeamsRating": 1.0
   },
@@ -25644,7 +25644,7 @@ const TEAMS_DATABASE = {
     "mascot": "Harry the Husky / Dubs II",
     "conference": "Big Ten",
     "apRank": "#19 AP",
-    "apPoints": "313 PTS",
+    "apPoints": "376 PTS",
     "playoffContenderRank": 18,
     "themeClass": "theme-washington",
     "headCoach": "Jedd Fisch",
@@ -25656,7 +25656,7 @@ const TEAMS_DATABASE = {
     "stadium": "Husky Stadium",
     "stadiumCapacity": "70,138",
     "stadiumCity": "Seattle, WA",
-    "baseSpRating": -1.5,
+    "baseSpRating": -1.4,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
     "colors": {
       "primary": "#4B2E83",
@@ -26600,7 +26600,7 @@ const TEAMS_DATABASE = {
         19
       ]
     },
-    "offenseRating": 25.8,
+    "offenseRating": 25.9,
     "defenseRating": 27.6,
     "specialTeamsRating": 0.3
   },
@@ -26613,7 +26613,7 @@ const TEAMS_DATABASE = {
     "mascot": "Shasta",
     "conference": "Big 12",
     "apRank": "#16 AP",
-    "apPoints": "649 PTS",
+    "apPoints": "612 PTS",
     "playoffContenderRank": 16,
     "themeClass": "theme-houston",
     "headCoach": "Willie Fritz",
@@ -26625,7 +26625,7 @@ const TEAMS_DATABASE = {
     "stadium": "TDECU Stadium",
     "stadiumCapacity": "40,000",
     "stadiumCity": "Houston, TX",
-    "baseSpRating": 5.0,
+    "baseSpRating": 5.2,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
     "colors": {
       "primary": "#C8102E",
@@ -27568,9 +27568,9 @@ const TEAMS_DATABASE = {
         91
       ]
     },
-    "offenseRating": 29.8,
+    "offenseRating": 29.9,
     "defenseRating": 26.1,
-    "specialTeamsRating": 1.3
+    "specialTeamsRating": 1.4
   },
   "louisville": {
     "id": "louisville",
@@ -27593,7 +27593,7 @@ const TEAMS_DATABASE = {
     "stadium": "L&N Federal Credit Union Stadium",
     "stadiumCapacity": "60,800",
     "stadiumCity": "Louisville, KY",
-    "baseSpRating": 3.2,
+    "baseSpRating": 3.3,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/97.png",
     "colors": {
       "primary": "#C90000",
@@ -28537,8 +28537,8 @@ const TEAMS_DATABASE = {
       ]
     },
     "offenseRating": 30.1,
-    "defenseRating": 25.9,
-    "specialTeamsRating": -1.0
+    "defenseRating": 25.7,
+    "specialTeamsRating": -1.1
   },
   "colorado": {
     "id": "colorado",
@@ -28569,7 +28569,7 @@ const TEAMS_DATABASE = {
       "bgSurface": "#171510",
       "bgBase": "#0B0A08"
     },
-    "baseSpRating": -19.9,
+    "baseSpRating": -19.7,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/38.png",
     "badgeText": "COL",
     "sliderLabels": {
@@ -29506,8 +29506,8 @@ const TEAMS_DATABASE = {
         57
       ]
     },
-    "offenseRating": 18.3,
-    "defenseRating": 36.9,
+    "offenseRating": 18.4,
+    "defenseRating": 36.8,
     "specialTeamsRating": -1.3
   },
   "arizonastate": {
@@ -30490,7 +30490,7 @@ const TEAMS_DATABASE = {
     "abbr": "UCLA",
     "conference": "Big Ten",
     "apRank": "#15 AP",
-    "apPoints": "771 PTS",
+    "apPoints": "659 PTS",
     "playoffContenderRank": 15,
     "themeClass": "theme-ucla",
     "headCoach": "Bob Chesney",
@@ -30503,7 +30503,7 @@ const TEAMS_DATABASE = {
     "stadium": "Rose Bowl",
     "stadiumCapacity": "89,702",
     "stadiumCity": "Pasadena, CA",
-    "baseSpRating": 1.1,
+    "baseSpRating": 0.2,
     "logoUrl": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
     "colors": {
       "primary": "#2774AE",
@@ -31182,9 +31182,9 @@ const TEAMS_DATABASE = {
         "finalWin": false
       }
     ],
-    "offenseRating": 22.2,
-    "defenseRating": 21.6,
-    "specialTeamsRating": 0.5,
+    "offenseRating": 21.9,
+    "defenseRating": 22.1,
+    "specialTeamsRating": 0.4,
     "qbStatus": {
       "starterOut": "Nico Iamaleava",
       "replacement": "Ty Dieffenbach",
@@ -31201,7 +31201,7 @@ const TEAMS_DATABASE = {
     "abbr": "UK",
     "conference": "SEC",
     "apRank": "RV",
-    "apPoints": "118 PTS",
+    "apPoints": "117 PTS",
     "playoffContenderRank": 23,
     "themeClass": "theme-kentucky",
     "headCoach": "Will Stein",
@@ -31871,9 +31871,9 @@ const TEAMS_DATABASE = {
     "shortName": "Wake Forest",
     "abbr": "WAKE",
     "conference": "ACC",
-    "apRank": "#7 AP",
-    "apPoints": "1,348 PTS",
-    "playoffContenderRank": 7,
+    "apRank": "#4 AP",
+    "apPoints": "1,465 PTS",
+    "playoffContenderRank": 4,
     "themeClass": "theme-wakeforest",
     "headCoach": "Jake Dickert",
     "offensiveCoordinator": "Rob Ezell",
@@ -32560,8 +32560,8 @@ const TEAMS_DATABASE = {
         "finalWin": true
       }
     ],
-    "offenseRating": 33.8,
-    "defenseRating": 17.2,
+    "offenseRating": 33.9,
+    "defenseRating": 17.3,
     "specialTeamsRating": 1.4
   }
 };
