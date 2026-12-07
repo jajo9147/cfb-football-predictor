@@ -542,9 +542,12 @@ def sync_postseason_cfp(db=None, sp_map=None):
                 if parsed:
                     # Capture playoff seed metadata if ESPN includes curatedRank on competitors
                     competitors = comps.get('competitors', [])
+                    seeds_in_game = []
                     for comp in competitors:
                         seed_val = comp.get('curatedRank', {}).get('current')
                         tid_match = _resolve_team_id(db, espn_id=comp.get('team', {}).get('id'), name=comp.get('team', {}).get('displayName'))
+                        if seed_val and seed_val <= 12:
+                            seeds_in_game.append(int(seed_val))
                         if parsed.get('teamA') and comp.get('homeAway') == 'home' and seed_val and seed_val <= 12:
                             parsed['teamA']['playoffSeed'] = int(seed_val)
                         if parsed.get('teamB') and comp.get('homeAway') == 'away' and seed_val and seed_val <= 12:
@@ -553,6 +556,13 @@ def sync_postseason_cfp(db=None, sp_map=None):
                             _upsert_candidate(parsed['teamA'])
                         if tid_match and parsed.get('teamB') and parsed['teamB'].get('id') == tid_match:
                             _upsert_candidate(parsed['teamB'])
+                    # Canonical First Round slot assignment by seed pairing (5v12 -> fr1, 6v11 -> fr2, 7v10 -> fr3, 8v9 -> fr4)
+                    if slot_id.startswith('playoff-fr') and seeds_in_game:
+                        min_seed = min(seeds_in_game)
+                        canonical_fr = {5: 'playoff-fr1', 6: 'playoff-fr2', 7: 'playoff-fr3', 8: 'playoff-fr4'}.get(min_seed)
+                        if canonical_fr:
+                            slot_id = canonical_fr
+                            parsed['id'] = canonical_fr
                     cfp_games[slot_id] = parsed
     except Exception as e:
         print(f"Notice: ESPN postseason CFP fetch warning: {e}")

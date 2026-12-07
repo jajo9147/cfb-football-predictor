@@ -491,7 +491,44 @@ WEEK14_OFFICIAL_POLL = {
     'texasam': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
     'colorado': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999}
 }
-CURRENT_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
+
+WEEK15_OFFICIAL_POLL = {
+    'georgia': {'apRank': '#1 AP', 'apPoints': '1,641 PTS (57 1st)', 'rankNum': 1},
+    'utah': {'apRank': '#2 AP', 'apPoints': '1,591 PTS (9 1st)', 'rankNum': 2},
+    'notredame': {'apRank': '#3 AP', 'apPoints': '1,505 PTS', 'rankNum': 3},
+    'wakeforest': {'apRank': '#4 AP', 'apPoints': '1,465 PTS', 'rankNum': 4},
+    'texas': {'apRank': '#5 AP', 'apPoints': '1,314 PTS', 'rankNum': 5},
+    'miami': {'apRank': '#6 AP', 'apPoints': '1,291 PTS', 'rankNum': 6},
+    'tennessee': {'apRank': '#7 AP', 'apPoints': '1,268 PTS', 'rankNum': 7},
+    'indiana': {'apRank': '#8 AP', 'apPoints': '1,205 PTS', 'rankNum': 8},
+    'texastech': {'apRank': '#9 AP', 'apPoints': '1,135 PTS', 'rankNum': 9},
+    'byu': {'apRank': '#10 AP', 'apPoints': '1,088 PTS', 'rankNum': 10},
+    'iowa': {'apRank': '#11 AP', 'apPoints': '1,007 PTS', 'rankNum': 11},
+    'usc': {'apRank': '#12 AP', 'apPoints': '895 PTS', 'rankNum': 12},
+    'alabama': {'apRank': '#13 AP', 'apPoints': '854 PTS', 'rankNum': 13},
+    'arizona': {'apRank': '#14 AP', 'apPoints': '756 PTS', 'rankNum': 14},
+    'ucla': {'apRank': '#15 AP', 'apPoints': '659 PTS', 'rankNum': 15},
+    'houston': {'apRank': '#16 AP', 'apPoints': '612 PTS', 'rankNum': 16},
+    'oklahoma': {'apRank': '#17 AP', 'apPoints': '572 PTS', 'rankNum': 17},
+    'washington': {'apRank': '#19 AP', 'apPoints': '376 PTS', 'rankNum': 19},
+    'oregon': {'apRank': '#20 AP', 'apPoints': '309 PTS', 'rankNum': 20},
+    'boisestate': {'apRank': '#21 AP', 'apPoints': '291 PTS', 'rankNum': 21},
+    'ohiostate': {'apRank': '#22 AP', 'apPoints': '277 PTS', 'rankNum': 22},
+    'olemiss': {'apRank': '#24 AP', 'apPoints': '239 PTS', 'rankNum': 24},
+    'kentucky': {'apRank': 'RV', 'apPoints': '117 PTS', 'rankNum': 99},
+    'louisville': {'apRank': 'RV', 'apPoints': '8 PTS', 'rankNum': 99},
+    'missouri': {'apRank': 'RV', 'apPoints': '2 PTS', 'rankNum': 99},
+    'lsu': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'clemson': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'smu': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'pennstate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'floridastate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'arizonastate': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'texasam': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'michigan': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999},
+    'colorado': {'apRank': 'NR', 'apPoints': '', 'rankNum': 999}
+}
+CURRENT_OFFICIAL_POLL = WEEK15_OFFICIAL_POLL
 WEEK13_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
 WEEK12_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
 WEEK11_OFFICIAL_POLL = WEEK14_OFFICIAL_POLL
@@ -1560,12 +1597,12 @@ def main():
             'florida': '#18 AP',
             'florida gators': '#18 AP',
             'fla': '#18 AP',
-            'liberty': '#22 AP',
-            'liberty flames': '#22 AP',
-            'lib': '#22 AP',
-            'auburn': '#25 AP',
-            'auburn tigers': '#25 AP',
-            'aub': '#25 AP',
+            'auburn': '#23 AP',
+            'auburn tigers': '#23 AP',
+            'aub': '#23 AP',
+            'new mexico': '#25 AP',
+            'new mexico lobos': '#25 AP',
+            'unm': '#25 AP',
         }
 
     for tid, t in db.items():

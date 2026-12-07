@@ -4925,21 +4925,44 @@ function simulatePlayoffBracket(cfp) {
   const fr3Winner = simFR3.winner;
   const fr4Winner = simFR4.winner;
 
-  // 2. Quarterfinals (2026-27 NY6 Bowls: Fiesta, Cotton, Rose, Peach)
-  const offQF1 = findOffCfpGame('playoff-qf-fiesta', cfp.seed1, fr4Winner);
-  const offQF2 = findOffCfpGame('playoff-qf-rose', cfp.seed2, fr3Winner);
-  const offQF3 = findOffCfpGame('playoff-qf-peach', cfp.seed3, fr2Winner);
-  const offQF4 = findOffCfpGame('playoff-qf-cotton', cfp.seed4, fr1Winner);
+  // Helper to match official Quarterfinal/Semifinal game dynamically by bye seed or team
+  const findOffQfGame = (fallbackKey, byeTeam, advTeam) => {
+    const allOff = Object.values(offGames || {});
+    const qfMatch = allOff.find(g =>
+      g && g.id && g.id.startsWith('playoff-qf-') &&
+      ((byeTeam && (isTeamMatch(g.teamA, byeTeam.id) || isTeamMatch(g.teamB, byeTeam.id))) ||
+       (advTeam && (isTeamMatch(g.teamA, advTeam.id) || isTeamMatch(g.teamB, advTeam.id))))
+    );
+    return qfMatch || offGames[fallbackKey] || null;
+  };
 
-  const simQF1 = simulatePostseasonMatchup(cfp.seed1, fr4Winner, { gameId: 'playoff-qf1', vegasSpread: offQF1?.vegasSpread, overUnder: offQF1?.overUnder, officialGame: offQF1 });
-  const simQF2 = simulatePostseasonMatchup(cfp.seed2, fr3Winner, { gameId: 'playoff-qf2', vegasSpread: offQF2?.vegasSpread, overUnder: offQF2?.overUnder, officialGame: offQF2 });
-  const simQF3 = simulatePostseasonMatchup(cfp.seed3, fr2Winner, { gameId: 'playoff-qf3', vegasSpread: offQF3?.vegasSpread, overUnder: offQF3?.overUnder, officialGame: offQF3 });
-  const simQF4 = simulatePostseasonMatchup(cfp.seed4, fr1Winner, { gameId: 'playoff-qf4', vegasSpread: offQF4?.vegasSpread, overUnder: offQF4?.overUnder, officialGame: offQF4 });
+  const formatBowlLabel = (offMeta, fallbackBowl, fallbackLoc) => {
+    if (!offMeta) return `${fallbackBowl} (${fallbackLoc})`;
+    const hl = (offMeta.headline || '').replace(/^College Football Playoff (Quarterfinal|Semifinal) at the /i, '').replace(/ Presented by .*$/i, '').trim();
+    const city = (offMeta.location || fallbackLoc).split(',')[0].trim();
+    return hl ? `${hl} (${city})` : `${fallbackBowl} (${city})`;
+  };
 
-  registerPlayoffGame('playoff-qf1', 'CFP QUARTERFINAL', 'Vrbo Fiesta Bowl', cfp.seed1, fr4Winner, simQF1, 'State Farm Stadium', 'Glendale, AZ', offQF1);
-  registerPlayoffGame('playoff-qf2', 'CFP QUARTERFINAL', 'Rose Bowl Game', cfp.seed2, fr3Winner, simQF2, 'Rose Bowl Stadium', 'Pasadena, CA', offQF2);
-  registerPlayoffGame('playoff-qf3', 'CFP QUARTERFINAL', 'Chick-fil-A Peach Bowl', cfp.seed3, fr2Winner, simQF3, 'Mercedes-Benz Stadium', 'Atlanta, GA', offQF3);
-  registerPlayoffGame('playoff-qf4', 'CFP QUARTERFINAL', 'Goodyear Cotton Bowl', cfp.seed4, fr1Winner, simQF4, 'AT&T Stadium', 'Arlington, TX', offQF4);
+  // 2. Quarterfinals (2026-27 NY6 Bowls: dynamically bound to each Bye Seed's real ESPN bowl!)
+  const offQF1 = findOffQfGame('playoff-qf-peach', cfp.seed1, fr4Winner);
+  const offQF2 = findOffQfGame('playoff-qf-fiesta', cfp.seed2, fr3Winner);
+  const offQF3 = findOffQfGame('playoff-qf-cotton', cfp.seed3, fr2Winner);
+  const offQF4 = findOffQfGame('playoff-qf-rose', cfp.seed4, fr1Winner);
+
+  const simQF1 = simulatePostseasonMatchup(cfp.seed1, fr4Winner, { gameId: 'playoff-qf1', vegasSpread: offQF1?.vegasSpread, overUnder: offQF1?.overUnder, officialGame: (offQF1?.teamA && offQF1?.teamB) ? offQF1 : null });
+  const simQF2 = simulatePostseasonMatchup(cfp.seed2, fr3Winner, { gameId: 'playoff-qf2', vegasSpread: offQF2?.vegasSpread, overUnder: offQF2?.overUnder, officialGame: (offQF2?.teamA && offQF2?.teamB) ? offQF2 : null });
+  const simQF3 = simulatePostseasonMatchup(cfp.seed3, fr2Winner, { gameId: 'playoff-qf3', vegasSpread: offQF3?.vegasSpread, overUnder: offQF3?.overUnder, officialGame: (offQF3?.teamA && offQF3?.teamB) ? offQF3 : null });
+  const simQF4 = simulatePostseasonMatchup(cfp.seed4, fr1Winner, { gameId: 'playoff-qf4', vegasSpread: offQF4?.vegasSpread, overUnder: offQF4?.overUnder, officialGame: (offQF4?.teamA && offQF4?.teamB) ? offQF4 : null });
+
+  const qf1Bowl = formatBowlLabel(offQF1, 'Chick-fil-A Peach Bowl', 'Atlanta');
+  const qf2Bowl = formatBowlLabel(offQF2, 'Vrbo Fiesta Bowl', 'Glendale');
+  const qf3Bowl = formatBowlLabel(offQF3, 'Goodyear Cotton Bowl Classic', 'Arlington');
+  const qf4Bowl = formatBowlLabel(offQF4, 'Rose Bowl Game', 'Pasadena');
+
+  registerPlayoffGame('playoff-qf1', 'CFP QUARTERFINAL', qf1Bowl.split(' (')[0], cfp.seed1, fr4Winner, simQF1, offQF1?.stadium || 'Mercedes-Benz Stadium', offQF1?.location || 'Atlanta, GA', offQF1);
+  registerPlayoffGame('playoff-qf2', 'CFP QUARTERFINAL', qf2Bowl.split(' (')[0], cfp.seed2, fr3Winner, simQF2, offQF2?.stadium || 'State Farm Stadium', offQF2?.location || 'Glendale, AZ', offQF2);
+  registerPlayoffGame('playoff-qf3', 'CFP QUARTERFINAL', qf3Bowl.split(' (')[0], cfp.seed3, fr2Winner, simQF3, offQF3?.stadium || 'AT&T Stadium', offQF3?.location || 'Arlington, TX', offQF3);
+  registerPlayoffGame('playoff-qf4', 'CFP QUARTERFINAL', qf4Bowl.split(' (')[0], cfp.seed4, fr1Winner, simQF4, offQF4?.stadium || 'Rose Bowl', offQF4?.location || 'Pasadena, CA', offQF4);
 
   const qf1Winner = simQF1.winner;
   const qf2Winner = simQF2.winner;
@@ -4950,8 +4973,8 @@ function simulatePlayoffBracket(cfp) {
   const offSF1 = findOffCfpGame('playoff-sf-orange', qf1Winner, qf4Winner);
   const offSF2 = findOffCfpGame('playoff-sf-sugar', qf2Winner, qf3Winner);
 
-  const simSemi1 = simulatePostseasonMatchup(qf1Winner, qf4Winner, { gameId: 'playoff-sf1', vegasSpread: offSF1?.vegasSpread, overUnder: offSF1?.overUnder, officialGame: offSF1 });
-  const simSemi2 = simulatePostseasonMatchup(qf2Winner, qf3Winner, { gameId: 'playoff-sf2', vegasSpread: offSF2?.vegasSpread, overUnder: offSF2?.overUnder, officialGame: offSF2 });
+  const simSemi1 = simulatePostseasonMatchup(qf1Winner, qf4Winner, { gameId: 'playoff-sf1', vegasSpread: offSF1?.vegasSpread, overUnder: offSF1?.overUnder, officialGame: (offSF1?.teamA && offSF1?.teamB) ? offSF1 : null });
+  const simSemi2 = simulatePostseasonMatchup(qf2Winner, qf3Winner, { gameId: 'playoff-sf2', vegasSpread: offSF2?.vegasSpread, overUnder: offSF2?.overUnder, officialGame: (offSF2?.teamA && offSF2?.teamB) ? offSF2 : null });
 
   registerPlayoffGame('playoff-sf1', 'CFP SEMIFINAL', 'Capital One Orange Bowl', qf1Winner, qf4Winner, simSemi1, 'Hard Rock Stadium', 'Miami Gardens, FL', offSF1);
   registerPlayoffGame('playoff-sf2', 'CFP SEMIFINAL', 'Allstate Sugar Bowl', qf2Winner, qf3Winner, simSemi2, 'Caesars Superdome', 'New Orleans, LA', offSF2);
@@ -4961,23 +4984,23 @@ function simulatePlayoffBracket(cfp) {
 
   // 4. National Championship (Allegiant Stadium, Las Vegas, NV - Jan 25, 2027)
   const offNatty = findOffCfpGame('playoff-natty', semi1Winner, semi2Winner);
-  const simNatty = simulatePostseasonMatchup(semi1Winner, semi2Winner, { gameId: 'playoff-natty', vegasSpread: offNatty?.vegasSpread, overUnder: offNatty?.overUnder, officialGame: offNatty });
+  const simNatty = simulatePostseasonMatchup(semi1Winner, semi2Winner, { gameId: 'playoff-natty', vegasSpread: offNatty?.vegasSpread, overUnder: offNatty?.overUnder, officialGame: (offNatty?.teamA && offNatty?.teamB) ? offNatty : null });
   registerPlayoffGame('playoff-natty', 'NATIONAL CHAMPIONSHIP', 'CFP National Championship', semi1Winner, semi2Winner, simNatty, 'Allegiant Stadium', 'Las Vegas, NV', offNatty);
 
   return {
     cfp,
-    fr1: { teamA: fr1A, teamB: fr1B, sim: simFR1, id: 'playoff-fr1', label: 'First Round (On-Campus)', isFinal: !!simFR1.isFinal },
-    fr2: { teamA: fr2A, teamB: fr2B, sim: simFR2, id: 'playoff-fr2', label: 'First Round (On-Campus)', isFinal: !!simFR2.isFinal },
-    fr3: { teamA: fr3A, teamB: fr3B, sim: simFR3, id: 'playoff-fr3', label: 'First Round (On-Campus)', isFinal: !!simFR3.isFinal },
-    fr4: { teamA: fr4A, teamB: fr4B, sim: simFR4, id: 'playoff-fr4', label: 'First Round (On-Campus)', isFinal: !!simFR4.isFinal },
+    fr1: { teamA: fr1A, teamB: fr1B, sim: simFR1, id: 'playoff-fr1', label: [offFR1?.date?.replace(', 2026', ''), offFR1?.kickoffTime, offFR1?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'First Round (On-Campus)', isFinal: !!simFR1.isFinal },
+    fr2: { teamA: fr2A, teamB: fr2B, sim: simFR2, id: 'playoff-fr2', label: [offFR2?.date?.replace(', 2026', ''), offFR2?.kickoffTime, offFR2?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'First Round (On-Campus)', isFinal: !!simFR2.isFinal },
+    fr3: { teamA: fr3A, teamB: fr3B, sim: simFR3, id: 'playoff-fr3', label: [offFR3?.date?.replace(', 2026', ''), offFR3?.kickoffTime, offFR3?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'First Round (On-Campus)', isFinal: !!simFR3.isFinal },
+    fr4: { teamA: fr4A, teamB: fr4B, sim: simFR4, id: 'playoff-fr4', label: [offFR4?.date?.replace(', 2026', ''), offFR4?.kickoffTime, offFR4?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'First Round (On-Campus)', isFinal: !!simFR4.isFinal },
 
-    qf1: { teamA: cfp.seed1, teamB: fr4Winner, sim: simQF1, id: 'playoff-qf1', bowl: 'Vrbo Fiesta Bowl (Glendale)', isFinal: !!simQF1.isFinal },
-    qf2: { teamA: cfp.seed2, teamB: fr3Winner, sim: simQF2, id: 'playoff-qf2', bowl: 'Rose Bowl Game (Pasadena)', isFinal: !!simQF2.isFinal },
-    qf3: { teamA: cfp.seed3, teamB: fr2Winner, sim: simQF3, id: 'playoff-qf3', bowl: 'Chick-fil-A Peach Bowl (Atlanta)', isFinal: !!simQF3.isFinal },
-    qf4: { teamA: cfp.seed4, teamB: fr1Winner, sim: simQF4, id: 'playoff-qf4', bowl: 'Goodyear Cotton Bowl (Arlington)', isFinal: !!simQF4.isFinal },
+    qf1: { teamA: cfp.seed1, teamB: fr4Winner, sim: simQF1, id: 'playoff-qf1', bowl: qf1Bowl, label: [offQF1?.date?.replace(', 2026', '').replace(', 2027', ''), offQF1?.kickoffTime, offQF1?.tv].filter(x => x && x !== 'TBD').join(' • ') || qf1Bowl, isFinal: !!simQF1.isFinal },
+    qf2: { teamA: cfp.seed2, teamB: fr3Winner, sim: simQF2, id: 'playoff-qf2', bowl: qf2Bowl, label: [offQF2?.date?.replace(', 2026', '').replace(', 2027', ''), offQF2?.kickoffTime, offQF2?.tv].filter(x => x && x !== 'TBD').join(' • ') || qf2Bowl, isFinal: !!simQF2.isFinal },
+    qf3: { teamA: cfp.seed3, teamB: fr2Winner, sim: simQF3, id: 'playoff-qf3', bowl: qf3Bowl, label: [offQF3?.date?.replace(', 2026', '').replace(', 2027', ''), offQF3?.kickoffTime, offQF3?.tv].filter(x => x && x !== 'TBD').join(' • ') || qf3Bowl, isFinal: !!simQF3.isFinal },
+    qf4: { teamA: cfp.seed4, teamB: fr1Winner, sim: simQF4, id: 'playoff-qf4', bowl: qf4Bowl, label: [offQF4?.date?.replace(', 2026', '').replace(', 2027', ''), offQF4?.kickoffTime, offQF4?.tv].filter(x => x && x !== 'TBD').join(' • ') || qf4Bowl, isFinal: !!simQF4.isFinal },
 
-    sf1: { teamA: qf1Winner, teamB: qf4Winner, sim: simSemi1, id: 'playoff-sf1', bowl: 'Orange Bowl Semifinal (Miami)', isFinal: !!simSemi1.isFinal },
-    sf2: { teamA: qf2Winner, teamB: qf3Winner, sim: simSemi2, id: 'playoff-sf2', bowl: 'Sugar Bowl Semifinal (New Orleans)', isFinal: !!simSemi2.isFinal },
+    sf1: { teamA: qf1Winner, teamB: qf4Winner, sim: simSemi1, id: 'playoff-sf1', bowl: 'Orange Bowl Semifinal (Miami)', label: [offSF1?.date?.replace(', 2027', ''), offSF1?.kickoffTime, offSF1?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'Orange Bowl (Miami)', isFinal: !!simSemi1.isFinal },
+    sf2: { teamA: qf2Winner, teamB: qf3Winner, sim: simSemi2, id: 'playoff-sf2', bowl: 'Sugar Bowl Semifinal (New Orleans)', label: [offSF2?.date?.replace(', 2027', ''), offSF2?.kickoffTime, offSF2?.tv].filter(x => x && x !== 'TBD').join(' • ') || 'Sugar Bowl (New Orleans)', isFinal: !!simSemi2.isFinal },
 
     natty: { teamA: semi1Winner, teamB: semi2Winner, sim: simNatty, id: 'playoff-natty', bowl: 'CFP National Championship', isFinal: !!simNatty.isFinal },
 
@@ -5091,7 +5114,7 @@ function renderPlayoffBracket(totalWins, cfpSeed, playoffData) {
 
     const probA = m.sim?.winProbA || 50;
     const probB = m.sim?.winProbB || (100 - probA);
-    const venueText = m.teamA?.stadium || defaultVenue || 'Campus Stadium';
+    const venueText = m.bowl || (m.id && m.id.startsWith('playoff-fr') ? (m.teamA?.stadium || defaultVenue) : defaultVenue) || 'Campus Stadium';
 
     return `
       <div class="playoff-matchup-box ${isActive ? 'active-team-matchup' : ''}" onclick="if(!event.target.closest('.score-input') && !event.target.closest('.reset-score-mini-btn')) window.openSimModalByGameId('${m.id}')" title="Click to tune simulation & edit matchup">
@@ -5184,17 +5207,17 @@ function renderPlayoffBracket(totalWins, cfpSeed, playoffData) {
         <span style="font-size: 0.68rem; opacity: 0.8;">DEC 31 - JAN 1</span>
       </div>
 
-      <!-- QF1: Fiesta Bowl -->
-      ${renderPlayoffMatchupBox(p.qf1, 1, 8, 'Vrbo Fiesta Bowl (Glendale)')}
+      <!-- QF1 -->
+      ${renderPlayoffMatchupBox(p.qf1, 1, 8, p.qf1.bowl || 'Chick-fil-A Peach Bowl (Atlanta)')}
 
-      <!-- QF2: Rose Bowl -->
-      ${renderPlayoffMatchupBox(p.qf2, 2, 7, 'Rose Bowl Game (Pasadena)')}
+      <!-- QF2 -->
+      ${renderPlayoffMatchupBox(p.qf2, 2, 7, p.qf2.bowl || 'Vrbo Fiesta Bowl (Glendale)')}
 
-      <!-- QF3: Peach Bowl -->
-      ${renderPlayoffMatchupBox(p.qf3, 3, 6, 'Chick-fil-A Peach Bowl (Atlanta)')}
+      <!-- QF3 -->
+      ${renderPlayoffMatchupBox(p.qf3, 3, 6, p.qf3.bowl || 'Goodyear Cotton Bowl (Arlington)')}
 
-      <!-- QF4: Cotton Bowl -->
-      ${renderPlayoffMatchupBox(p.qf4, 4, 12, 'Goodyear Cotton Bowl (Arlington)')}
+      <!-- QF4 -->
+      ${renderPlayoffMatchupBox(p.qf4, 4, 12, p.qf4.bowl || 'Rose Bowl Game (Pasadena)')}
     </div>
 
     <!-- SEMIFINALS -->
@@ -5205,10 +5228,10 @@ function renderPlayoffBracket(totalWins, cfpSeed, playoffData) {
       </div>
 
       <!-- SF1: Orange Bowl -->
-      ${renderPlayoffMatchupBox(p.sf1, 1, 4, 'Orange Bowl (Miami)')}
+      ${renderPlayoffMatchupBox(p.sf1, 1, 4, p.sf1.bowl || 'Orange Bowl (Miami)')}
 
       <!-- SF2: Sugar Bowl -->
-      ${renderPlayoffMatchupBox(p.sf2, 2, 3, 'Sugar Bowl (New Orleans)')}
+      ${renderPlayoffMatchupBox(p.sf2, 2, 3, p.sf2.bowl || 'Sugar Bowl (New Orleans)')}
     </div>
 
     <!-- NATIONAL CHAMPIONSHIP -->
