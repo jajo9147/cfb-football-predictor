@@ -3494,7 +3494,7 @@ const TEAMS_DATABASE = {
         "location": "Columbus, OH",
         "isMarquee": false,
         "isConf": false,
-        "vegasSpread": -10,
+        "vegasSpread": -10.5,
         "overUnder": 44.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 99,
