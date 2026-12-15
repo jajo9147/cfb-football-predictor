@@ -25693,7 +25693,7 @@ const TEAMS_DATABASE = {
         "isMarquee": false,
         "isConf": true,
         "vegasSpread": -6,
-        "overUnder": 49.5,
+        "overUnder": 50.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 97,
         "projScoreUt": 38,
