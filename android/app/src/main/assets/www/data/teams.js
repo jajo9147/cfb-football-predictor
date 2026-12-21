@@ -25692,7 +25692,7 @@ const TEAMS_DATABASE = {
         "location": "Seattle, WA",
         "isMarquee": false,
         "isConf": true,
-        "vegasSpread": -8.5,
+        "vegasSpread": -9.5,
         "overUnder": 49.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 97,
