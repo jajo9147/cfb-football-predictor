@@ -26662,7 +26662,7 @@ const TEAMS_DATABASE = {
         "isMarquee": false,
         "isConf": false,
         "vegasSpread": -3,
-        "overUnder": 57.5,
+        "overUnder": 60.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 91,
         "projScoreUt": 36,
