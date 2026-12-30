@@ -26661,7 +26661,7 @@ const TEAMS_DATABASE = {
         "location": "Houston, TX",
         "isMarquee": false,
         "isConf": false,
-        "vegasSpread": -3.5,
+        "vegasSpread": -6.5,
         "overUnder": 60.5,
         "oddsProvider": "DraftKings",
         "baseWinProb": 91,
